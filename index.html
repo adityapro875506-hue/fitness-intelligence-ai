@@ -241,25 +241,62 @@ function ask(q){
  showPage('chat');
  sendMessage();
 }
-function sendMessage(){
+
+async function sendMessage(){
  const input=document.getElementById('question');
  const q=input.value.trim();
  if(!q)return;
+
  const box=document.getElementById('chatMessages');
+
  const user=document.createElement('div');
  user.className='msg user';
  user.textContent=q;
  box.appendChild(user);
+
  const reply=document.createElement('div');
  reply.className='msg bot';
- reply.textContent="Your question has been received! The live AI research engine has not been connected yet. In our next development phase, we will connect a free available AI model to answer your scientific questions.";
+ reply.textContent='🧬 Analyzing your question...';
  box.appendChild(reply);
+
  input.value='';
  box.scrollTop=box.scrollHeight;
+
+ try {
+   const response=await fetch(
+     'https://fitness-intelligence-api.rtx5090gaming.workers.dev/ask',
+     {
+       method:'POST',
+       headers:{
+         'Content-Type':'application/json'
+       },
+       body:JSON.stringify({
+         question:q
+       })
+     }
+   );
+
+   const data=await response.json();
+
+   if(!response.ok){
+     throw new Error(data.error || 'AI request failed');
+   }
+
+   reply.textContent=data.answer || 'No answer received.';
+
+ } catch(error) {
+   reply.textContent=
+     '⚠️ Connection Error: '+error.message+
+     '. Please try again.';
+ }
+
+ box.scrollTop=box.scrollHeight;
 }
+
 document.getElementById('question').addEventListener('keydown',e=>{
  if(e.key==='Enter')sendMessage();
 });
+
 </script>
 </body>
 </html>
