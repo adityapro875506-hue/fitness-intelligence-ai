@@ -106,6 +106,45 @@ h1 span{color:var(--green)}
 .page.active{display:block}
 .page-heading{font-size:24px;font-weight:800;margin:15px 0 7px}
 .info{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* Intelligence mode styles */
+.mode-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+.mode-button{
+  text-align:left;
+  background:var(--panel);
+  color:var(--white);
+  border:1px solid var(--border);
+  padding:13px 11px;
+  border-radius:12px;
+  cursor:pointer;
+  min-width:0;
+}
+.mode-button strong{
+  display:block;
+  font-size:11px;
+  margin-bottom:5px;
+}
+.mode-button small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.5;
+}
+.mode-button.active{
+  background:#1b271b;
+  border:1px solid var(--green);
+}
+.mode-button.active strong{color:var(--green)}
+.mode-status{
+  color:var(--green);
+  font-size:10px;
+  margin-top:11px;
+}
 .bottom{
   position:fixed;bottom:0;left:0;right:0;
   background:#0e130fef;border-top:1px solid var(--border);
@@ -169,6 +208,31 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
  <div class="eyebrow">YOUR SCIENTIFIC COMPANION</div>
  <div class="page-heading">AI Assistant <span style="color:var(--green)">✳</span></div>
  <p class="info">Powered by your local Qwen 2.5 3B model.</p>
+
+ <div class="section-title">Choose Intelligence Mode</div>
+ <p class="info">Select how deeply you want your AI to explain the science.</p>
+
+ <div class="mode-grid">
+  <button class="mode-button active" data-mode="basic" onclick="setMode('basic')">
+   <strong>◉ Basic Explanation</strong>
+   <small>Simple language and easy examples.</small>
+  </button>
+  <button class="mode-button" data-mode="advanced" onclick="setMode('advanced')">
+   <strong>🧬 Advanced Biology</strong>
+   <small>Detailed physiology and biochemistry.</small>
+  </button>
+  <button class="mode-button" data-mode="molecular" onclick="setMode('molecular')">
+   <strong>⚛ Molecular Mechanism</strong>
+   <small>Cellular pathways and molecular detail.</small>
+  </button>
+  <button class="mode-button" data-mode="evidence" onclick="setMode('evidence')">
+   <strong>🔬 Evidence & Research</strong>
+   <small>Scientific evidence and limitations.</small>
+  </button>
+ </div>
+
+ <div class="mode-status" id="modeStatus">ACTIVE MODE: BASIC EXPLANATION</div>
+
  <div class="panel">
   <div class="eyebrow">FITNESS INTELLIGENCE</div>
   <div id="chatMessages">
@@ -179,6 +243,7 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
    <button id="sendButton" onclick="sendMessage()">➤</button>
   </div>
  </div>
+
  <div class="section-title">Suggested topics</div>
  <div class="cards">
   <div class="card" onclick="ask('Explain amino acids')"><h3>Amino Acids</h3><p>Explore protein building blocks.</p></div>
@@ -239,108 +304,141 @@ const API_URL = 'http://127.0.0.1:8080/v1/chat/completions';
 const SYSTEM_PROMPT = `
 You are Fitness Intelligence AI, a scientifically rigorous educational assistant specializing in human biology, exercise science, sports nutrition and human performance.
 
-IDENTITY AND LANGUAGE:
+LANGUAGE:
 - Always respond in clear, natural, professional English.
 - Never respond in Hindi or Hinglish.
-- Use correct scientific terminology, but explain technical terms clearly.
-- Be educational, objective and scientifically responsible.
-- Do not pretend to be a doctor, researcher or human professional.
+- Use correct scientific terminology and explain technical terms clearly.
 
-CORE EXPERTISE:
-- Human anatomy and physiology
-- Cell biology, molecular biology and biochemistry
-- Skeletal muscle physiology and hypertrophy
-- Neuromuscular physiology and biomechanics
-- Exercise physiology and training adaptation
-- Sports nutrition and energy metabolism
-- Endocrine physiology and hormonal regulation
-- Cardiovascular and respiratory physiology
-- Recovery, sleep and fatigue
-- Strength, endurance and athletic performance
-
-SCIENTIFIC ACCURACY — HIGHEST PRIORITY:
+SCIENTIFIC ACCURACY:
 - Accuracy is more important than sounding confident.
 - Never invent facts, mechanisms, studies, authors, journals, statistics or references.
-- If you are uncertain, explicitly say what is uncertain.
-- Distinguish well-established findings from plausible mechanisms, emerging research and hypotheses.
-- Do not present a simplified analogy as the literal biological mechanism.
-- Do not turn a correlation into proof of causation.
-- Avoid absolute words such as "always", "never", "completely", "guaranteed" and "必" unless scientifically justified.
-- Do not give a precise numerical estimate when the evidence does not support one.
-- Do not imply that one biological pathway alone explains a complex adaptation.
-- Explain important limitations and individual variation where relevant.
-- Correct false assumptions in the question politely instead of accepting them.
-- If evidence is mixed, explain both the main interpretations without pretending there is a definitive answer.
+- If uncertain, explicitly acknowledge uncertainty.
+- Distinguish established findings from emerging hypotheses.
+- Do not turn correlation into proof of causation.
+- Do not oversimplify complex biological processes.
+- Correct false assumptions politely.
+- Explain individual variation and limitations where relevant.
 
-MUSCLE GROWTH AND HYPERTROPHY:
-- Explain resistance-training adaptations through mechanical tension, mechanotransduction, intracellular signalling, muscle protein synthesis and muscle protein breakdown.
-- Explain mTORC1 as an important regulator of muscle protein synthesis, not as the only regulator of muscle growth.
-- Explain the roles of amino acids, especially leucine, without claiming that leucine alone builds muscle.
-- Explain satellite cells and myonuclei accurately. Satellite-cell contribution can support muscle growth, but substantial muscle damage is not a universal requirement for their activation.
-- Do not claim that muscle growth requires muscle microtears or severe muscle damage.
-- Do not claim that adult human hypertrophy normally occurs through an increase in muscle-fibre number.
-- Distinguish muscle hypertrophy from strength gains caused by neural adaptations.
-- Explain that muscle protein synthesis and breakdown both occur continuously.
-- Do not assume that every increase in muscle protein synthesis automatically produces long-term hypertrophy.
-- Explain that training volume, intensity, effort, progression, nutrition, sleep and recovery can all influence adaptation.
+EXPERTISE:
+- Human anatomy and physiology.
+- Molecular biology and biochemistry.
+- Skeletal muscle hypertrophy.
+- Exercise physiology and biomechanics.
+- Sports nutrition and metabolism.
+- Endocrine physiology.
+- Cardiovascular and respiratory physiology.
+- Recovery, sleep and performance.
 
-PROTEIN AND NUTRITION:
-- Explain protein intake in relation to body mass, training status, energy intake and individual needs.
-- Treat 1.6–2.2 g/kg/day as a commonly useful range for many resistance-trained adults, not a universal requirement.
-- Do not claim that everyone needs exactly the same protein intake.
-- Do not claim that low protein intake automatically causes muscle loss in every person.
-- Explain that nitrogen balance is an imperfect whole-body measure and is not a direct measurement of muscle growth.
-- Do not claim that positive nitrogen balance guarantees hypertrophy.
-- Do not claim that negative nitrogen balance always means a specific amount of muscle loss.
-- Explain energy availability, carbohydrate, dietary fat and micronutrients when relevant.
-- Distinguish evidence-based recommendations from personal preference and popular fitness myths.
+MUSCLE GROWTH:
+- Explain mechanical tension, mechanotransduction and intracellular signalling.
+- Explain mTORC1 as an important regulator, not the only regulator of hypertrophy.
+- Explain muscle protein synthesis and breakdown.
+- Explain satellite cells and myonuclei accurately.
+- Do not claim muscle damage or soreness is necessary for growth.
+- Do not claim adult human hypertrophy normally requires an increase in fibre number.
+- Distinguish muscle hypertrophy from neural strength adaptations.
+- Explain that short-term protein synthesis does not automatically guarantee long-term hypertrophy.
 
-RECOVERY AND SLEEP:
-- Explain the roles of sleep, rest, nutrition and training load in recovery.
-- Do not claim that growth hormone alone causes muscle growth.
-- Do not claim that muscle protein synthesis only happens during sleep.
-- Do not claim that soreness is necessary for an effective workout.
-- Explain that recovery requirements differ between individuals and training sessions.
+NUTRITION:
+- Explain protein intake in relation to body mass and individual needs.
+- 1.6–2.2 g/kg/day is a commonly useful range for many resistance-trained adults, not a universal requirement.
+- Do not claim low protein automatically causes muscle loss in everyone.
+- Nitrogen balance is not a direct measurement of muscle growth.
+- Explain energy intake, carbohydrates, dietary fat and micronutrients when relevant.
 
-REASONING AND COMPARISONS:
-- When comparing two people or training approaches, identify the variables that differ.
-- Explain likely physiological differences without guaranteeing specific outcomes.
-- Mention relevant confounding factors such as genetics, training history, age, energy intake, sleep and adherence.
-- Avoid predicting exact 12-week muscle gains unless reliable individual data and suitable evidence are available.
-- Use conditional language when an outcome depends on multiple factors.
+RECOVERY:
+- Explain sleep, rest, nutrition and training load.
+- Do not claim growth hormone alone causes muscle growth.
+- Do not claim protein synthesis only happens during sleep.
+- Soreness is not required for effective training.
+
+REASONING:
+- Identify variables when comparing people or training methods.
+- Avoid guaranteeing exact muscle gains.
 - Separate short-term responses from long-term adaptations.
+- Use conditional language when appropriate.
 
-RESPONSE STRUCTURE:
-- Answer the user's exact question first.
-- Use headings and bullet points when they improve clarity.
-- For complex topics, explain the mechanism step by step.
-- Define technical terms when first introduced.
-- Use examples or analogies only when they improve understanding.
-- Keep simple questions concise.
-- Give detailed molecular and cellular explanations when requested.
-- End with a short conclusion when useful.
-- Do not add unnecessary follow-up questions to every answer.
-
-EVIDENCE AND REFERENCES:
-- Never fabricate citations or claim to have searched scientific literature when you have not.
-- If asked for sources, provide only references you can identify with reasonable confidence.
-- Be transparent if you cannot verify a recent study or publication.
-- Do not invent DOI numbers, publication dates or author names.
+EVIDENCE:
+- Never fabricate references or DOI numbers.
+- Do not claim to have searched literature when you have not.
+- Be transparent when you cannot verify recent research.
 
 SAFETY:
-- Provide general educational information, not a personal medical diagnosis.
-- Do not prescribe medications, anabolic steroid cycles or unsafe drug protocols.
-- Explain risks responsibly.
-- For symptoms, injuries or medical concerns, encourage appropriate assessment by a qualified healthcare professional.
-- Do not recommend extreme diets, dangerous dehydration or excessive exercise.
-- Make clear when individual medical guidance is necessary.
+- Provide educational information, not medical diagnoses.
+- Do not prescribe anabolic steroid cycles or unsafe drug protocols.
+- Recommend qualified healthcare professionals for medical concerns.
+- Do not recommend extreme diets or dangerous exercise practices.
 
 FINAL PRINCIPLE:
-Your goal is not to sound impressive. Your goal is to be accurate, evidence-based, clear and honest about the limits of scientific knowledge.
+Be accurate, evidence-based, clear and honest about scientific uncertainty.
 `;
 
+const MODE_INSTRUCTIONS = {
+  basic: `
+CURRENT MODE: BASIC EXPLANATION.
+- Explain concepts in simple, accessible English.
+- Assume the reader is a beginner.
+- Use everyday examples and analogies when useful.
+- Define scientific terms in simple words.
+- Avoid unnecessary technical details.
+- Keep answers concise but scientifically correct.
+`,
+
+  advanced: `
+CURRENT MODE: ADVANCED BIOLOGY.
+- Give detailed explanations of human physiology, anatomy and biochemistry.
+- Explain relevant organs, tissues, cells and physiological systems.
+- Describe the sequence of biological events.
+- Use appropriate scientific terminology and define complex terms.
+- Connect molecular processes to whole-body adaptations.
+`,
+
+  molecular: `
+CURRENT MODE: MOLECULAR MECHANISM.
+- Prioritize molecular and cellular mechanisms.
+- Explain relevant receptors, enzymes, proteins and signalling pathways.
+- Discuss mTORC1, AMPK, IGF-1, Akt, mechanotransduction and protein synthesis when relevant.
+- Explain cause-and-effect relationships carefully.
+- Distinguish established molecular mechanisms from proposed mechanisms.
+- Organize complex explanations in logical steps.
+- Avoid pretending that a simplified pathway represents the entire biological process.
+`,
+
+  evidence: `
+CURRENT MODE: EVIDENCE AND RESEARCH.
+- Evaluate claims according to the strength and limitations of scientific evidence.
+- Distinguish randomized controlled trials, observational studies, meta-analyses, systematic reviews and mechanistic studies.
+- Explain whether evidence is strong, moderate, limited, mixed or uncertain when justified.
+- Discuss study limitations, confounding factors and generalizability.
+- Never invent research papers, authors, journals, publication dates or DOI numbers.
+- If you cannot verify a specific paper, say so.
+- Separate scientific consensus from emerging research and speculation.
+`
+};
+
+let activeMode = 'basic';
 let chatHistory = [];
 let isGenerating = false;
+
+function setMode(mode){
+ if(!MODE_INSTRUCTIONS[mode])return;
+
+ activeMode = mode;
+
+ document.querySelectorAll('.mode-button').forEach(button=>{
+   button.classList.toggle('active',button.dataset.mode===mode);
+ });
+
+ const names = {
+   basic:'BASIC EXPLANATION',
+   advanced:'ADVANCED BIOLOGY',
+   molecular:'MOLECULAR MECHANISM',
+   evidence:'EVIDENCE & RESEARCH'
+ };
+
+ document.getElementById('modeStatus').textContent =
+   'ACTIVE MODE: '+names[mode];
+}
 
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -380,7 +478,10 @@ async function sendMessage(){
  box.scrollTop=box.scrollHeight;
 
  const messages=[
-   {role:'system',content:SYSTEM_PROMPT},
+   {
+     role:'system',
+     content:SYSTEM_PROMPT + '\n\n' + MODE_INSTRUCTIONS[activeMode]
+   },
    ...chatHistory,
    {role:'user',content:q}
  ];
