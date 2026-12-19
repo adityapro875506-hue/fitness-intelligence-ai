@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HUMAN-X 3D | Anatomy Explorer</title>
+<meta name="theme-color" content="#080d13">
+<title>HUMAN-X 3D | Muscular Anatomy</title>
 
 <style>
 *{box-sizing:border-box}
@@ -20,14 +21,14 @@ header h1{margin:0;color:#55d6be;letter-spacing:3px}
 header p{font-size:12px;color:#9aaebe;margin:7px 0 0}
 .layout{display:flex;flex-direction:column}
 #viewer{
- height:58vh;min-height:350px;
+ height:55vh;min-height:350px;
  position:relative;background:#0b121b;
 }
 #viewer canvas{display:block;width:100%;height:100%}
 .hint{
  position:absolute;top:12px;left:12px;
  font-size:11px;color:#a9bacb;
- background:#142331cc;padding:9px;border-radius:8px;
+ background:#142331dd;padding:9px;border-radius:8px;
  pointer-events:none;
 }
 .panel{
@@ -41,18 +42,26 @@ header p{font-size:12px;color:#9aaebe;margin:7px 0 0}
  padding:6px 10px;border-radius:20px;font-size:11px;
  margin-bottom:10px;
 }
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls{
+ display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;
+}
 button{
  border:1px solid #315064;background:#172633;
  color:#eaf2fa;padding:10px 13px;border-radius:8px;
  cursor:pointer;font-size:12px;
 }
 button:active{background:#24534c}
+button.active{
+ background:#183b34;border-color:#55d6be;color:#65e4c7;
+}
+#extra{
+ font-size:13px;color:#aebfce;line-height:1.6;
+}
 footer{text-align:center;color:#718598;font-size:11px;padding:14px}
 @media(min-width:800px){
  .layout{flex-direction:row;height:calc(100vh - 75px)}
  #viewer{height:auto;flex:1}
- .panel{width:340px;border-top:0;border-left:1px solid #263747}
+ .panel{width:350px;border-top:0;border-left:1px solid #263747;overflow-y:auto}
 }
 </style>
 </head>
@@ -61,21 +70,30 @@ footer{text-align:center;color:#718598;font-size:11px;padding:14px}
 
 <header>
 <h1>HUMAN-X 3D</h1>
-<p>INTERACTIVE HUMAN ANATOMY EXPLORER</p>
+<p>INTERACTIVE HUMAN MUSCULAR SYSTEM</p>
 </header>
 
 <div class="layout">
 
 <div id="viewer">
-<div class="hint">Drag to rotate • Pinch to zoom • Tap a body part</div>
+<div class="hint">Drag to rotate • Pinch to zoom • Tap a muscle</div>
 </div>
 
 <div class="panel">
-<span class="tag">ANATOMY INFORMATION</span>
-<h2 id="partName">Human Body</h2>
+
+<span class="tag">MUSCULAR ANATOMY</span>
+
+<h2 id="partName">Human Muscular System</h2>
+
 <p id="partInfo">
-Welcome to HUMAN-X 3D. Select any body part to explore its anatomy.
+Explore the major superficial muscles of the human body.
+Select a muscle to learn about its location and function.
 </p>
+
+<div class="controls">
+<button id="frontBtn" class="active" onclick="setView('front')">Front View</button>
+<button id="backBtn" onclick="setView('back')">Back View</button>
+</div>
 
 <div class="controls">
 <button onclick="resetView()">Reset View</button>
@@ -85,14 +103,17 @@ Welcome to HUMAN-X 3D. Select any body part to explore its anatomy.
 <p style="font-size:11px;color:#718598">
 SELECTED STRUCTURE INFORMATION
 </p>
+
 <div id="extra">
-Explore the human body interactively.
+Select a muscle in the 3D model.
+</div>
+
 </div>
 </div>
 
-</div>
-
-<footer>HUMAN-X 3D • Anatomy Education Project</footer>
+<footer>
+HUMAN-X 3D • MUSCULAR SYSTEM • EDUCATIONAL PROJECT
+</footer>
 
 <script type="importmap">
 {
@@ -104,6 +125,7 @@ Explore the human body interactively.
 </script>
 
 <script type="module">
+
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
@@ -115,19 +137,19 @@ scene.background=new THREE.Color(0x0b121b);
 const camera=new THREE.PerspectiveCamera(
  45,viewer.clientWidth/viewer.clientHeight,0.1,100
 );
-camera.position.set(0,2.5,8);
+camera.position.set(0,2.7,8);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 renderer.setSize(viewer.clientWidth,viewer.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
 viewer.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.target.set(0,1.7,0);
+controls.target.set(0,2.6,0);
 controls.minDistance=3;
 controls.maxDistance=13;
-controls.autoRotate=false;
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x344455,2));
 
@@ -135,183 +157,365 @@ const light=new THREE.DirectionalLight(0xffffff,2.5);
 light.position.set(4,7,6);
 scene.add(light);
 
+const fill=new THREE.DirectionalLight(0x8abfff,1);
+fill.position.set(-5,3,-5);
+scene.add(fill);
+
 const body=new THREE.Group();
 scene.add(body);
 
 const skin=new THREE.MeshStandardMaterial({
- color:0xc58e72,roughness:0.75
+ color:0xc58e72,roughness:.8
 });
-const muscle=new THREE.MeshStandardMaterial({
- color:0xa94f50,roughness:0.7
+
+const muscleMat=new THREE.MeshStandardMaterial({
+ color:0xb64f55,roughness:.7
 });
-const dark=new THREE.MeshStandardMaterial({
- color:0x754b42,roughness:0.8
+
+const muscleLight=new THREE.MeshStandardMaterial({
+ color:0xd16a6b,roughness:.7
+});
+
+const muscleDark=new THREE.MeshStandardMaterial({
+ color:0x874047,roughness:.8
 });
 
 const anatomy={
- head:{
-  name:"Head",
-  info:"The head contains the brain and major sensory organs. It protects the brain inside the skull.",
-  extra:"Main structures: Skull, brain, eyes, ears, nose and mouth."
- },
- chest:{
-  name:"Chest / Pectorals",
-  info:"The pectoralis major is a large muscle of the chest. It helps move the arm across the body and rotate it inward.",
-  extra:"Origin: Clavicle, sternum and costal cartilages. Insertion: Humerus. Nerve: Medial and lateral pectoral nerves."
- },
- abdomen:{
-  name:"Abdominal Muscles",
-  info:"The rectus abdominis is a long paired muscle on the front of the abdomen. It flexes the trunk and helps stabilize the core.",
-  extra:"Other muscles: External oblique, internal oblique and transversus abdominis."
- },
- shoulder:{
-  name:"Deltoid",
-  info:"The deltoid is the rounded muscle covering the shoulder. It plays a major role in moving the arm.",
-  extra:"Parts: Anterior, middle and posterior fibers. Main action: Shoulder abduction."
- },
- upperarm:{
-  name:"Biceps Brachii",
-  info:"The biceps brachii is located on the front of the upper arm. It bends the elbow and helps rotate the forearm.",
-  extra:"Origin: Scapula. Insertion: Radius. Nerve: Musculocutaneous nerve."
- },
- forearm:{
-  name:"Forearm",
-  info:"The forearm contains several muscles that control wrist, finger and forearm movements.",
-  extra:"Main groups: Flexors and extensors."
- },
- thigh:{
-  name:"Quadriceps",
-  info:"The quadriceps are a group of four muscles at the front of the thigh. They extend the knee.",
-  extra:"Muscles: Rectus femoris, vastus lateralis, vastus medialis and vastus intermedius."
- },
- leg:{
-  name:"Calf Muscles",
-  info:"The calf contains muscles responsible for ankle movement and pushing the foot downward.",
-  extra:"Main muscles: Gastrocnemius and soleus."
- },
- pelvis:{
-  name:"Pelvis",
-  info:"The pelvis is a bony structure connecting the spine to the lower limbs and supporting body weight.",
-  extra:"Main bones: Hip bones, sacrum and coccyx."
- },
- neck:{
-  name:"Neck",
-  info:"The neck connects the head to the torso and contains important muscles, blood vessels, nerves and the cervical spine.",
-  extra:"Important structures: Sternocleidomastoid, cervical vertebrae and major vessels."
- }
+
+chest:{
+ name:"Pectoralis Major",
+ info:"The pectoralis major is a large, fan-shaped muscle covering the front of the chest. It helps move the upper arm across the body and rotate it inward.",
+ extra:"Origin: Clavicle, sternum and costal cartilages. Insertion: Humerus. Nerve supply: Medial and lateral pectoral nerves."
+},
+
+deltoid:{
+ name:"Deltoid",
+ info:"The deltoid is the rounded muscle covering the shoulder. Its different sections contribute to arm movement in different directions.",
+ extra:"Anterior fibers: Shoulder flexion. Middle fibers: Shoulder abduction. Posterior fibers: Shoulder extension. Nerve: Axillary nerve."
+},
+
+biceps:{
+ name:"Biceps Brachii",
+ info:"The biceps brachii is located on the front of the upper arm. It flexes the elbow and helps supinate the forearm.",
+ extra:"Two heads: Long head and short head. Origin: Scapula. Insertion: Radius. Nerve: Musculocutaneous nerve."
+},
+
+triceps:{
+ name:"Triceps Brachii",
+ info:"The triceps brachii is located on the back of the upper arm. Its primary action is extension of the elbow.",
+ extra:"Three heads: Long, lateral and medial. Insertion: Olecranon of ulna. Nerve: Radial nerve."
+},
+
+forearm:{
+ name:"Forearm Muscles",
+ info:"The forearm contains multiple muscles that control wrist, finger and forearm movements.",
+ extra:"Major groups: Wrist and finger flexors, wrist and finger extensors, pronators and supinators."
+},
+
+abs:{
+ name:"Rectus Abdominis",
+ info:"The rectus abdominis is a paired muscle running vertically along the front of the abdomen. It helps flex the trunk and stabilize the pelvis.",
+ extra:"Location: Anterior abdominal wall. Function: Trunk flexion and abdominal compression. Nerve supply: Thoracoabdominal nerves."
+},
+
+oblique:{
+ name:"External Oblique",
+ info:"The external oblique is a broad muscle on the sides of the abdomen. It helps rotate and bend the trunk.",
+ extra:"Location: Lateral abdominal wall. Function: Trunk rotation, lateral flexion and abdominal compression."
+},
+
+quadriceps:{
+ name:"Quadriceps Femoris",
+ info:"The quadriceps are a group of four muscles located at the front of the thigh. They are the main muscles responsible for extending the knee.",
+ extra:"Components: Rectus femoris, vastus lateralis, vastus medialis and vastus intermedius. Nerve: Femoral nerve."
+},
+
+hamstrings:{
+ name:"Hamstring Group",
+ info:"The hamstrings are located on the back of the thigh. They help bend the knee and extend the hip.",
+ extra:"Muscles: Biceps femoris, semitendinosus and semimembranosus. Nerve supply: Mainly sciatic nerve."
+},
+
+calf:{
+ name:"Gastrocnemius",
+ info:"The gastrocnemius is a prominent superficial calf muscle. It contributes to plantarflexion of the ankle and knee flexion.",
+ extra:"Origin: Femoral condyles. Insertion: Calcaneus through the Achilles tendon. Nerve: Tibial nerve."
+},
+
+soleus:{
+ name:"Soleus",
+ info:"The soleus lies deep to the gastrocnemius and plays an important role in plantarflexion and maintaining standing posture.",
+ extra:"Location: Posterior lower leg. Insertion: Calcaneus through the Achilles tendon. Nerve: Tibial nerve."
+},
+
+glute:{
+ name:"Gluteus Maximus",
+ info:"The gluteus maximus is a large muscle of the buttock. It is an important hip extensor and contributes to external rotation.",
+ extra:"Origin: Posterior ilium, sacrum and coccyx. Insertion: Iliotibial tract and gluteal tuberosity. Nerve: Inferior gluteal nerve."
+}
+
 };
 
 const pickables=[];
 
-function addMesh(name,geo,mat,x,y,z,sx=1,sy=1,sz=1){
- const m=new THREE.Mesh(geo,mat);
- m.position.set(x,y,z);
- m.scale.set(sx,sy,sz);
- m.userData.part=name;
- body.add(m);
- pickables.push(m);
- return m;
+function addMesh(key,geometry,material,x,y,z,sx=1,sy=1,sz=1){
+
+ const mesh=new THREE.Mesh(geometry,material);
+
+ mesh.position.set(x,y,z);
+ mesh.scale.set(sx,sy,sz);
+
+ if(key){
+  mesh.userData.part=key;
+  pickables.push(mesh);
+ }
+
+ body.add(mesh);
+ return mesh;
 }
 
-function sphere(name,x,y,z,sx,sy,sz,mat=skin){
- return addMesh(name,new THREE.SphereGeometry(1,24,18),mat,x,y,z,sx,sy,sz);
+function sphere(key,x,y,z,sx,sy,sz,material=skin){
+ return addMesh(
+  key,
+  new THREE.SphereGeometry(1,24,18),
+  material,x,y,z,sx,sy,sz
+ );
 }
 
-function limb(name,x1,y1,z1,x2,y2,z2,r1,r2,mat=skin){
+function limb(key,x1,y1,z1,x2,y2,z2,r1,r2,material=skin){
+
  const a=new THREE.Vector3(x1,y1,z1);
  const b=new THREE.Vector3(x2,y2,z2);
  const direction=new THREE.Vector3().subVectors(b,a);
- const geo=new THREE.CylinderGeometry(r2,r1,direction.length(),18);
- const m=addMesh(name,geo,mat,...a.clone().add(b).multiplyScalar(.5).toArray());
- m.quaternion.setFromUnitVectors(
- new THREE.Vector3(0,1,0),direction.normalize()
+
+ const geometry=new THREE.CylinderGeometry(
+  r2,r1,direction.length(),20
  );
- return m;
+
+ const mesh=addMesh(
+  key,geometry,material,
+  ...a.clone().add(b).multiplyScalar(.5).toArray()
+ );
+
+ mesh.quaternion.setFromUnitVectors(
+  new THREE.Vector3(0,1,0),
+  direction.clone().normalize()
+ );
+
+ return mesh;
 }
 
-// Head and neck
-sphere('head',0,4.9,0,.34,.43,.31);
-limb('neck',0,4.35,0,0,4.58,0,.14,.15);
+// Basic anatomical body foundation
 
-// Torso
-sphere('chest',0,3.75,0,.67,.7,.34);
-sphere('abdomen',0,2.95,0,.49,.59,.29);
-sphere('pelvis',0,2.28,0,.48,.35,.3);
+sphere(null,0,4.9,0,.34,.43,.31);
+limb(null,0,4.35,0,0,4.58,0,.14,.15);
 
-// Shoulders and arms
+sphere(null,0,3.75,0,.67,.7,.34);
+sphere(null,0,2.95,0,.49,.59,.29);
+sphere(null,0,2.28,0,.48,.35,.3);
+
+// Arms and legs foundation
+
 for(const s of [-1,1]){
- sphere('shoulder',s*.72,4.05,0,.27,.3,.27);
- limb('upperarm',s*.72,3.95,0,s*.91,3.15,0,.20,.15);
- sphere('upperarm',s*.82,3.57,0,.19,.35,.19);
- sphere('shoulder',s*.78,4.04,.17,.22,.25,.18,muscle);
- limb('forearm',s*.91,3.15,0,s*1.02,2.38,0,.14,.105);
- sphere('forearm',s*1.02,2.38,0,.12,.17,.11);
- limb('forearm',s*1.02,2.38,0,s*1.04,2.18,0,.11,.09);
+
+ sphere(null,s*.72,4.05,0,.27,.3,.27);
+
+ limb(null,s*.72,3.95,0,s*.91,3.15,0,.18,.14);
+
+ limb(null,s*.91,3.15,0,s*1.02,2.38,0,.13,.10);
+
+ sphere(null,s*1.02,2.30,0,.12,.18,.11);
+
+ limb(null,s*.25,2.18,0,s*.29,1.15,0,.23,.17);
+
+ sphere(null,s*.29,1.08,0,.17,.18,.17);
+
+ limb(null,s*.29,1.0,0,s*.31,.22,0,.14,.10);
+
+ sphere(null,s*.31,.18,.10,.17,.13,.28);
 }
 
-// Legs
+// FRONT MUSCLE LAYER
+
+// Chest
 for(const s of [-1,1]){
- limb('thigh',s*.25,2.18,0,s*.29,1.15,0,.24,.17);
- sphere('thigh',s*.27,1.75,0,.23,.48,.22,muscle);
- sphere('leg',s*.29,1.08,0,.17,.18,.17);
- limb('leg',s*.29,1.0,0,s*.31,.22,0,.15,.10);
- sphere('leg',s*.31,.18,.10,.17,.13,.28);
+ sphere('chest',s*.32,3.93,.315,.34,.27,.12,muscleLight);
+}
+
+// Shoulder anterior
+for(const s of [-1,1]){
+ sphere('deltoid',s*.72,4.05,.20,.24,.28,.17,muscleMat);
+}
+
+// Biceps
+for(const s of [-1,1]){
+ sphere('biceps',s*.83,3.55,.18,.15,.34,.14,muscleLight);
+}
+
+// Forearm flexor regions
+for(const s of [-1,1]){
+ sphere('forearm',s*.98,2.78,.13,.13,.36,.11,muscleMat);
+}
+
+// Rectus abdominis
+for(const s of [-1,1]){
+ for(let i=0;i<3;i++){
+  sphere('abs',s*.14,3.12-i*.20,.285,.12,.085,.055,muscleLight);
+ }
+}
+
+// External obliques
+for(const s of [-1,1]){
+ sphere('oblique',s*.40,2.95,.22,.12,.36,.08,muscleMat);
+}
+
+// Quadriceps
+for(const s of [-1,1]){
+ sphere('quadriceps',s*.28,1.72,.17,.19,.43,.14,muscleLight);
+ sphere('quadriceps',s*.19,1.65,.25,.12,.32,.09,muscleMat);
+}
+
+// FRONT CALVES
+for(const s of [-1,1]){
+ sphere('soleus',s*.30,.65,.12,.12,.32,.11,muscleMat);
+}
+
+// BACK MUSCLE LAYER
+
+// Trapezius region
+sphere(null,0,4.12,-.27,.38,.30,.12,muscleDark);
+
+// Rear deltoids
+for(const s of [-1,1]){
+ sphere('deltoid',s*.72,4.05,-.20,.23,.27,.16,muscleDark);
+}
+
+// Triceps
+for(const s of [-1,1]){
+ sphere('triceps',s*.83,3.55,-.17,.16,.36,.13,muscleLight);
+}
+
+// Forearm extensors
+for(const s of [-1,1]){
+ sphere('forearm',s*.98,2.78,-.13,.13,.35,.11,muscleDark);
+}
+
+// Gluteus maximus
+for(const s of [-1,1]){
+ sphere('glute',s*.25,2.24,-.32,.25,.24,.13,muscleLight);
+}
+
+// Hamstrings
+for(const s of [-1,1]){
+ sphere('hamstrings',s*.28,1.65,-.17,.17,.43,.13,muscleDark);
+}
+
+// Gastrocnemius
+for(const s of [-1,1]){
+ sphere('calf',s*.30,.75,-.16,.15,.30,.13,muscleLight);
 }
 
 // Ground
+
 const ground=new THREE.Mesh(
  new THREE.CircleGeometry(3,48),
  new THREE.MeshStandardMaterial({color:0x17232e})
 );
+
 ground.rotation.x=-Math.PI/2;
 ground.position.y=.02;
 scene.add(ground);
 
 // Selection
+
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
 function selectPart(event){
+
  const rect=renderer.domElement.getBoundingClientRect();
+
  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
  raycaster.setFromCamera(pointer,camera);
+
  const hits=raycaster.intersectObjects(pickables);
+
  if(!hits.length)return;
+
  const key=hits[0].object.userData.part;
  const data=anatomy[key];
+
  if(!data)return;
+
  document.getElementById('partName').textContent=data.name;
  document.getElementById('partInfo').textContent=data.info;
  document.getElementById('extra').textContent=data.extra;
 }
 
-renderer.domElement.addEventListener('pointerdown',selectPart);
+renderer.domElement.addEventListener('click',selectPart);
 
-window.resetView=()=>{
- camera.position.set(0,2.5,8);
- controls.target.set(0,1.7,0);
+// Front and back view
+
+window.setView=(view)=>{
+
+ if(view==='front'){
+  camera.position.set(0,2.7,8);
+  document.getElementById('frontBtn').classList.add('active');
+  document.getElementById('backBtn').classList.remove('active');
+ }else{
+  camera.position.set(0,2.7,-8);
+  document.getElementById('backBtn').classList.add('active');
+  document.getElementById('frontBtn').classList.remove('active');
+ }
+
+ controls.target.set(0,2.6,0);
  controls.update();
 };
+
+// Reset
+
+window.resetView=()=>{
+
+ camera.position.set(0,2.7,8);
+ controls.target.set(0,2.6,0);
+ controls.autoRotate=false;
+ controls.update();
+
+ document.getElementById('frontBtn').classList.add('active');
+ document.getElementById('backBtn').classList.remove('active');
+};
+
+// Auto rotation
 
 window.toggleRotation=()=>{
  controls.autoRotate=!controls.autoRotate;
 };
 
+// Animation
+
 function animate(){
+
  requestAnimationFrame(animate);
  controls.update();
  renderer.render(scene,camera);
 }
+
 animate();
 
+// Responsive
+
 window.addEventListener('resize',()=>{
+
  const w=viewer.clientWidth;
  const h=viewer.clientHeight;
+
  camera.aspect=w/h;
  camera.updateProjectionMatrix();
  renderer.setSize(w,h);
 });
+
 </script>
 
 </body>
