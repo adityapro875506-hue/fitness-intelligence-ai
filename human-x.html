@@ -286,8 +286,34 @@ renderer.domElement.addEventListener('pointerup',event=>{
  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
  const hits=raycaster.intersectObject(model,true);
- const hit=hits.find(item=>item.object.isMesh && item.object.visible);
- if(hit)showSelection(hit.object);
+
+ // Three.js raycasting can still return meshes underneath hidden parent
+ // groups. Ignore a hit if ANY object in its ancestor chain is invisible.
+ const isActuallyVisible=(object)=>{
+  let node=object;
+  while(node && node!==model.parent){
+   if(node.visible===false)return false;
+   if(node===model)break;
+   node=node.parent;
+  }
+  return true;
+ };
+
+ // Prefer the nearest genuinely visible mesh. Also require the mesh to
+ // belong to a currently enabled body system when system groups are known.
+ const hit=hits.find(item=>{
+  const object=item.object;
+  if(!object.isMesh || !isActuallyVisible(object))return false;
+  const taggedSystem=object.userData?.system;
+  if(taggedSystem && systems[taggedSystem] && !systems[taggedSystem].visible)return false;
+  return true;
+ });
+
+ if(hit){
+  showSelection(hit.object);
+ }else{
+  status.textContent='No visible structure detected at that point. Zoom in and tap directly on a bone or muscle.';
+ }
 });
 
 // Camera controls
