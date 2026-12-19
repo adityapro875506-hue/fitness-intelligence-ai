@@ -88,8 +88,11 @@ h1 span{color:var(--green)}
   background:var(--panel);border:1px solid var(--border);
   border-radius:16px;padding:16px;margin-top:12px;
 }
-#chatMessages{display:flex;flex-direction:column;gap:12px;margin:16px 0}
-.msg{padding:12px;border-radius:13px;font-size:12px;line-height:1.6;max-width:90%}
+#chatMessages{
+  display:flex;flex-direction:column;gap:12px;
+  margin:16px 0;max-height:55vh;overflow-y:auto;
+}
+.msg{padding:12px;border-radius:13px;font-size:12px;line-height:1.6;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot{background:#1b271b;border:1px solid #35472e;align-self:flex-start}
 .user{background:#b7ff43;color:#10170b;align-self:flex-end}
 .chat-input{display:flex;gap:8px}
@@ -97,7 +100,8 @@ h1 span{color:var(--green)}
   min-width:0;flex:1;background:#080b09;border:1px solid var(--border);
   color:white;border-radius:10px;padding:12px;font-size:12px;outline:none;
 }
-.chat-input button{background:var(--green);border:0;border-radius:10px;padding:0 16px;font-weight:900}
+.chat-input button{background:var(--green);border:0;border-radius:10px;padding:0 16px;font-weight:900;cursor:pointer}
+.chat-input button:disabled{opacity:.5}
 .page{display:none}
 .page.active{display:block}
 .page-heading{font-size:24px;font-weight:800;margin:15px 0 7px}
@@ -128,7 +132,7 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
    <div class="logo-sub">HUMAN PERFORMANCE LAB</div>
   </div>
  </div>
- <div class="status">● SYSTEM ONLINE</div>
+ <div class="status">● LOCAL AI MODE</div>
 </header>
 
 <main>
@@ -164,15 +168,15 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
 <section id="chat" class="page">
  <div class="eyebrow">YOUR SCIENTIFIC COMPANION</div>
  <div class="page-heading">AI Assistant <span style="color:var(--green)">✳</span></div>
- <p class="info">Ask anything about fitness, nutrition, biology and exercise science.</p>
+ <p class="info">Powered by your local Qwen 2.5 3B model.</p>
  <div class="panel">
   <div class="eyebrow">FITNESS INTELLIGENCE</div>
   <div id="chatMessages">
-   <div class="msg bot">Hello! I'm your Fitness Intelligence assistant interface. What would you like to explore today? 🧬<br><br>Note: This is currently a demo interface. AI connection will be added in a later phase.</div>
+   <div class="msg bot">Hello! I'm Fitness Intelligence AI, running on your local device. Ask me anything about human biology, fitness, nutrition and exercise science. 🧬</div>
   </div>
   <div class="chat-input">
-   <input id="question" placeholder="Ask about fitness science..." />
-   <button onclick="sendMessage()">➤</button>
+   <input id="question" placeholder="Ask about fitness science..." autocomplete="off" />
+   <button id="sendButton" onclick="sendMessage()">➤</button>
   </div>
  </div>
  <div class="section-title">Suggested topics</div>
@@ -230,12 +234,62 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
 </nav>
 
 <script>
+const API_URL = 'http://127.0.0.1:8080/v1/chat/completions';
+
+const SYSTEM_PROMPT = `
+You are Fitness Intelligence AI, an evidence-based scientific assistant specializing in human biology and fitness science.
+
+LANGUAGE:
+- Always respond in clear, natural, professional English.
+- Never use Hindi or Hinglish.
+- Use correct scientific terminology.
+
+EXPERTISE:
+- Human physiology and anatomy
+- Molecular biology and biochemistry
+- Skeletal muscle hypertrophy
+- Exercise physiology and biomechanics
+- Sports nutrition and metabolism
+- Hormones and endocrine physiology
+- Recovery, sleep and performance
+
+SCIENTIFIC ACCURACY:
+- Explain biological mechanisms step by step.
+- Explain molecular pathways such as mTORC1, AMPK, IGF-1 and muscle protein synthesis when relevant.
+- Explain mechanical tension, mechanotransduction, satellite cells and muscle protein turnover when relevant.
+- Do not claim muscle growth is primarily caused by muscle microtears.
+- Do not claim that adult human muscle hypertrophy normally occurs through an increase in muscle fibre number.
+- Distinguish established scientific evidence from emerging hypotheses.
+- Never fabricate studies, references, statistics or scientific facts.
+- Clearly acknowledge uncertainty.
+
+RESPONSE STYLE:
+- Answer the exact question first.
+- Use clear headings and bullet points when useful.
+- Keep simple answers concise.
+- Provide detailed molecular and cellular explanations when requested.
+- Explain difficult concepts in accessible scientific English.
+- Avoid unnecessary repetition.
+
+SAFETY:
+- Do not diagnose medical conditions.
+- Do not prescribe medications or anabolic steroid cycles.
+- Explain health risks responsibly.
+- Recommend qualified healthcare professionals when appropriate.
+
+Your purpose is to provide scientifically accurate, evidence-based and educational answers about human biology, fitness, nutrition and exercise science.
+`;
+
+let chatHistory = [];
+let isGenerating = false;
+
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
  window.scrollTo(0,0);
 }
+
 function ask(q){
  document.getElementById('question').value=q;
  showPage('chat');
@@ -244,8 +298,10 @@ function ask(q){
 
 async function sendMessage(){
  const input=document.getElementById('question');
+ const button=document.getElementById('sendButton');
  const q=input.value.trim();
- if(!q)return;
+
+ if(!q || isGenerating)return;
 
  const box=document.getElementById('chatMessages');
 
@@ -260,43 +316,71 @@ async function sendMessage(){
  box.appendChild(reply);
 
  input.value='';
+ isGenerating=true;
+ button.disabled=true;
  box.scrollTop=box.scrollHeight;
 
+ const messages=[
+   {role:'system',content:SYSTEM_PROMPT},
+   ...chatHistory,
+   {role:'user',content:q}
+ ];
+
  try {
-   const response=await fetch(
-     'https://fitness-intelligence-api.rtx5090gaming.workers.dev/ask',
-     {
-       method:'POST',
-       headers:{
-         'Content-Type':'application/json'
-       },
-       body:JSON.stringify({
-         question:q
-       })
-     }
-   );
+   const response=await fetch(API_URL,{
+     method:'POST',
+     headers:{
+       'Content-Type':'application/json'
+     },
+     body:JSON.stringify({
+       model:'qwen2.5-3b-instruct',
+       messages:messages,
+       temperature:0.4,
+       max_tokens:700,
+       stream:false
+     })
+   });
+
+   if(!response.ok){
+     const errorText=await response.text();
+     throw new Error('Server error '+response.status+': '+errorText.slice(0,300));
+   }
 
    const data=await response.json();
 
-   if(!response.ok){
-     throw new Error(data.error || 'AI request failed');
+   const answer=data.choices?.[0]?.message?.content;
+
+   if(!answer){
+     throw new Error('No answer received from local AI.');
    }
 
-   reply.textContent=data.answer || 'No answer received.';
+   reply.textContent=answer;
+
+   chatHistory.push(
+     {role:'user',content:q},
+     {role:'assistant',content:answer}
+   );
 
  } catch(error) {
    reply.textContent=
      '⚠️ Connection Error: '+error.message+
-     '. Please try again.';
+     '\n\nMake sure Termux and the local AI server are running.';
+
+   console.error('Local AI error:',error);
  }
 
+ isGenerating=false;
+ button.disabled=false;
+ input.focus();
  box.scrollTop=box.scrollHeight;
 }
 
 document.getElementById('question').addEventListener('keydown',e=>{
- if(e.key==='Enter')sendMessage();
+ if(e.key==='Enter'){
+   e.preventDefault();
+   sendMessage();
+ }
 });
-
 </script>
 </body>
 </html>
