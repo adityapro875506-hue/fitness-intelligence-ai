@@ -3,9 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d13">
-<title>HUMAN-X 3D | Muscular Anatomy</title>
+<title>HUMAN-X | Real Anatomy Explorer</title>
 
 <style>
 *{box-sizing:border-box}
@@ -14,54 +14,80 @@ body{
  font-family:Arial,sans-serif;
 }
 header{
- padding:18px;text-align:center;
+ text-align:center;padding:18px;
  background:#101923;border-bottom:1px solid #263747;
 }
 header h1{margin:0;color:#55d6be;letter-spacing:3px}
-header p{font-size:12px;color:#9aaebe;margin:7px 0 0}
+header p{font-size:11px;color:#9aaebe}
 .layout{display:flex;flex-direction:column}
 #viewer{
- height:55vh;min-height:350px;
+ height:55vh;min-height:370px;
  position:relative;background:#0b121b;
 }
 #viewer canvas{display:block;width:100%;height:100%}
+#loading{
+ position:absolute;inset:0;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ color:#55d6be;font-size:14px;
+ background:#0b121b;z-index:2;
+}
 .hint{
  position:absolute;top:12px;left:12px;
- font-size:11px;color:#a9bacb;
- background:#142331dd;padding:9px;border-radius:8px;
- pointer-events:none;
+ padding:9px;background:#142331dd;
+ color:#b9cbd9;border-radius:8px;
+ font-size:11px;pointer-events:none;
 }
 .panel{
  padding:17px;background:#101923;
  border-top:1px solid #263747;
 }
-.panel h2{color:#55d6be;margin:0 0 8px;font-size:22px}
-.panel p{color:#bdcbd8;line-height:1.6;font-size:14px}
 .tag{
- display:inline-block;background:#18352f;color:#65e4c7;
- padding:6px 10px;border-radius:20px;font-size:11px;
- margin-bottom:10px;
+ display:inline-block;background:#18352f;
+ color:#65e4c7;padding:6px 10px;
+ border-radius:20px;font-size:11px;
 }
+h2{color:#55d6be;font-size:22px;margin:12px 0}
+p{color:#bdcbd8;font-size:14px;line-height:1.6}
 .controls{
  display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;
 }
 button{
  border:1px solid #315064;background:#172633;
- color:#eaf2fa;padding:10px 13px;border-radius:8px;
- cursor:pointer;font-size:12px;
+ color:#eaf2fa;padding:11px 13px;
+ border-radius:9px;font-size:12px;
 }
-button:active{background:#24534c}
 button.active{
- background:#183b34;border-color:#55d6be;color:#65e4c7;
+ background:#183b34;border-color:#55d6be;
+ color:#65e4c7;
 }
-#extra{
- font-size:13px;color:#aebfce;line-height:1.6;
+.systems{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;margin-top:12px;
 }
-footer{text-align:center;color:#718598;font-size:11px;padding:14px}
-@media(min-width:800px){
+.system{
+ text-align:left;padding:12px;
+ border:1px solid #315064;background:#172633;
+ color:#eaf2fa;border-radius:9px;
+}
+.system.active{
+ border-color:#55d6be;background:#183b34;
+ color:#65e4c7;
+}
+.system small{display:block;color:#9aaebe;margin-top:5px}
+#extra{font-size:13px;color:#aebfce;line-height:1.7}
+#status{font-size:12px;color:#55d6be;margin:12px 0}
+footer{
+ text-align:center;color:#718598;
+ font-size:10px;padding:15px;line-height:1.6;
+}
+@media(min-width:850px){
  .layout{flex-direction:row;height:calc(100vh - 75px)}
  #viewer{height:auto;flex:1}
- .panel{width:350px;border-top:0;border-left:1px solid #263747;overflow-y:auto}
+ .panel{
+  width:360px;overflow-y:auto;
+  border-top:0;border-left:1px solid #263747;
+ }
 }
 </style>
 </head>
@@ -70,49 +96,79 @@ footer{text-align:center;color:#718598;font-size:11px;padding:14px}
 
 <header>
 <h1>HUMAN-X 3D</h1>
-<p>INTERACTIVE HUMAN MUSCULAR SYSTEM</p>
+<p>REAL HUMAN ANATOMY EXPLORER</p>
 </header>
 
 <div class="layout">
 
 <div id="viewer">
-<div class="hint">Drag to rotate • Pinch to zoom • Tap a muscle</div>
+<div id="loading">Loading real 3D human anatomy...<br>Please wait.</div>
+<div class="hint">Drag to rotate • Pinch to zoom • Tap a structure</div>
 </div>
 
 <div class="panel">
 
-<span class="tag">MUSCULAR ANATOMY</span>
+<span class="tag">ANATOMY INFORMATION</span>
 
-<h2 id="partName">Human Muscular System</h2>
+<h2 id="partName">Human Anatomy</h2>
 
 <p id="partInfo">
-Explore the major superficial muscles of the human body.
-Select a muscle to learn about its location and function.
+Explore the human body by selecting individual anatomical structures.
 </p>
 
-<div class="controls">
-<button id="frontBtn" class="active" onclick="setView('front')">Front View</button>
-<button id="backBtn" onclick="setView('back')">Back View</button>
+<div id="extra">
+Choose a structure in the 3D model.
 </div>
 
 <div class="controls">
 <button onclick="resetView()">Reset View</button>
-<button onclick="toggleRotation()">Auto Rotate</button>
+<button id="rotateBtn" onclick="toggleRotation()">Auto Rotate</button>
 </div>
 
-<p style="font-size:11px;color:#718598">
-SELECTED STRUCTURE INFORMATION
-</p>
+<h3 style="font-size:14px;color:#55d6be">BODY SYSTEMS</h3>
 
-<div id="extra">
-Select a muscle in the 3D model.
+<div class="systems">
+
+<button class="system" data-system="skin">
+Skin <small>Outer body</small>
+</button>
+
+<button class="system" data-system="skeleton">
+Skeleton <small>Bones</small>
+</button>
+
+<button class="system active" data-system="muscles">
+Muscles <small>Muscular system</small>
+</button>
+
+<button class="system" data-system="organs">
+Organs <small>Internal organs</small>
+</button>
+
+<button class="system" data-system="vessels">
+Blood Vessels <small>Arteries and veins</small>
+</button>
+
+<button class="system" data-system="nerves">
+Nervous System <small>Nerves</small>
+</button>
+
 </div>
+
+<div class="controls">
+<button onclick="showAll()">Show All</button>
+<button onclick="hideAll()">Hide All</button>
+</div>
+
+<div id="status">Waiting for model...</div>
 
 </div>
 </div>
 
 <footer>
-HUMAN-X 3D • MUSCULAR SYSTEM • EDUCATIONAL PROJECT
+HUMAN-X 3D • EDUCATIONAL ANATOMY PROJECT<br>
+Model: Open Anatomy 3D by MervinR07 • CC BY 4.0<br>
+Adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman.
 </footer>
 
 <script type="importmap">
@@ -128,310 +184,231 @@ HUMAN-X 3D • MUSCULAR SYSTEM • EDUCATIONAL PROJECT
 
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const viewer=document.getElementById('viewer');
+const loading=document.getElementById('loading');
+const status=document.getElementById('status');
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b121b);
 
 const camera=new THREE.PerspectiveCamera(
- 45,viewer.clientWidth/viewer.clientHeight,0.1,100
+ 40,viewer.clientWidth/viewer.clientHeight,0.01,100
 );
-camera.position.set(0,2.7,8);
+camera.position.set(0,1.1,3.5);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,
+ powerPreference:'high-performance'
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
 renderer.setSize(viewer.clientWidth,viewer.clientHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 viewer.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.target.set(0,2.6,0);
-controls.minDistance=3;
-controls.maxDistance=13;
+controls.dampingFactor=.07;
+controls.target.set(0,.9,0);
+controls.minDistance=.6;
+controls.maxDistance=8;
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x344455,2));
 
 const light=new THREE.DirectionalLight(0xffffff,2.5);
-light.position.set(4,7,6);
+light.position.set(4,6,5);
 scene.add(light);
 
 const fill=new THREE.DirectionalLight(0x8abfff,1);
-fill.position.set(-5,3,-5);
+fill.position.set(-4,3,-5);
 scene.add(fill);
 
-const body=new THREE.Group();
-scene.add(body);
+const modelGroup=new THREE.Group();
+scene.add(modelGroup);
 
-const skin=new THREE.MeshStandardMaterial({
- color:0xc58e72,roughness:.8
-});
+let model=null;
+let catalog={};
+let systems={};
+let selected=null;
+let originalMaterial=null;
+let originalCamera=null;
 
-const muscleMat=new THREE.MeshStandardMaterial({
- color:0xb64f55,roughness:.7
-});
+const modelURL=
+'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
 
-const muscleLight=new THREE.MeshStandardMaterial({
- color:0xd16a6b,roughness:.7
-});
+const catalogURL=
+'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json';
 
-const muscleDark=new THREE.MeshStandardMaterial({
- color:0x874047,roughness:.8
-});
-
-const anatomy={
-
-chest:{
- name:"Pectoralis Major",
- info:"The pectoralis major is a large, fan-shaped muscle covering the front of the chest. It helps move the upper arm across the body and rotate it inward.",
- extra:"Origin: Clavicle, sternum and costal cartilages. Insertion: Humerus. Nerve supply: Medial and lateral pectoral nerves."
-},
-
-deltoid:{
- name:"Deltoid",
- info:"The deltoid is the rounded muscle covering the shoulder. Its different sections contribute to arm movement in different directions.",
- extra:"Anterior fibers: Shoulder flexion. Middle fibers: Shoulder abduction. Posterior fibers: Shoulder extension. Nerve: Axillary nerve."
-},
-
-biceps:{
- name:"Biceps Brachii",
- info:"The biceps brachii is located on the front of the upper arm. It flexes the elbow and helps supinate the forearm.",
- extra:"Two heads: Long head and short head. Origin: Scapula. Insertion: Radius. Nerve: Musculocutaneous nerve."
-},
-
-triceps:{
- name:"Triceps Brachii",
- info:"The triceps brachii is located on the back of the upper arm. Its primary action is extension of the elbow.",
- extra:"Three heads: Long, lateral and medial. Insertion: Olecranon of ulna. Nerve: Radial nerve."
-},
-
-forearm:{
- name:"Forearm Muscles",
- info:"The forearm contains multiple muscles that control wrist, finger and forearm movements.",
- extra:"Major groups: Wrist and finger flexors, wrist and finger extensors, pronators and supinators."
-},
-
-abs:{
- name:"Rectus Abdominis",
- info:"The rectus abdominis is a paired muscle running vertically along the front of the abdomen. It helps flex the trunk and stabilize the pelvis.",
- extra:"Location: Anterior abdominal wall. Function: Trunk flexion and abdominal compression. Nerve supply: Thoracoabdominal nerves."
-},
-
-oblique:{
- name:"External Oblique",
- info:"The external oblique is a broad muscle on the sides of the abdomen. It helps rotate and bend the trunk.",
- extra:"Location: Lateral abdominal wall. Function: Trunk rotation, lateral flexion and abdominal compression."
-},
-
-quadriceps:{
- name:"Quadriceps Femoris",
- info:"The quadriceps are a group of four muscles located at the front of the thigh. They are the main muscles responsible for extending the knee.",
- extra:"Components: Rectus femoris, vastus lateralis, vastus medialis and vastus intermedius. Nerve: Femoral nerve."
-},
-
-hamstrings:{
- name:"Hamstring Group",
- info:"The hamstrings are located on the back of the thigh. They help bend the knee and extend the hip.",
- extra:"Muscles: Biceps femoris, semitendinosus and semimembranosus. Nerve supply: Mainly sciatic nerve."
-},
-
-calf:{
- name:"Gastrocnemius",
- info:"The gastrocnemius is a prominent superficial calf muscle. It contributes to plantarflexion of the ankle and knee flexion.",
- extra:"Origin: Femoral condyles. Insertion: Calcaneus through the Achilles tendon. Nerve: Tibial nerve."
-},
-
-soleus:{
- name:"Soleus",
- info:"The soleus lies deep to the gastrocnemius and plays an important role in plantarflexion and maintaining standing posture.",
- extra:"Location: Posterior lower leg. Insertion: Calcaneus through the Achilles tendon. Nerve: Tibial nerve."
-},
-
-glute:{
- name:"Gluteus Maximus",
- info:"The gluteus maximus is a large muscle of the buttock. It is an important hip extensor and contributes to external rotation.",
- extra:"Origin: Posterior ilium, sacrum and coccyx. Insertion: Iliotibial tract and gluteal tuberosity. Nerve: Inferior gluteal nerve."
+function getEntries(data){
+ if(Array.isArray(data))return data;
+ if(Array.isArray(data.structures))return data.structures;
+ return Object.values(data);
 }
+
+async function loadAnatomy(){
+
+ try{
+
+  status.textContent='Downloading anatomy catalog...';
+
+  const catResponse=await fetch(catalogURL);
+  if(!catResponse.ok)throw new Error('Catalog download failed');
+
+  const catData=await catResponse.json();
+
+  for(const item of getEntries(catData)){
+   if(item && item.key)catalog[item.key]=item;
+  }
+
+  status.textContent='Loading 3D human model...';
+
+  const loader=new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+
+  const gltf=await loader.loadAsync(modelURL);
+
+  model=gltf.scene;
+  modelGroup.add(model);
+
+  const box=new THREE.Box3().setFromObject(model);
+  const center=box.getCenter(new THREE.Vector3());
+  const size=box.getSize(new THREE.Vector3());
+
+  model.position.x-=center.x;
+  model.position.z-=center.z;
+  model.position.y-=box.min.y;
+
+  const height=size.y || 1.8;
+
+  controls.target.set(0,height*.52,0);
+
+  camera.position.set(0,height*.65,height*2.6);
+  controls.minDistance=height*.65;
+  controls.maxDistance=height*6;
+
+  originalCamera=camera.position.clone();
+
+  model.traverse(object=>{
+
+   if(!object.isMesh)return;
+
+   object.frustumCulled=true;
+
+   let parent=object;
+   while(parent && parent!==model){
+    if(parent.name && systems[parent.name]){
+     break;
+    }
+    parent=parent.parent;
+   }
+
+   const systemName=parent?.name;
+
+   if(systemName && systems[systemName]){
+    object.userData.system=systemName;
+   }
+
+  });
+
+  model.traverse(object=>{
+   if(object.name && [
+    'skin','skeleton','muscles',
+    'organs','vessels','nerves'
+   ].includes(object.name)){
+    systems[object.name]=object;
+   }
+  });
+
+  // Default: show muscles only
+  Object.entries(systems).forEach(([name,group])=>{
+   group.visible=(name==='muscles');
+  });
+
+  document.querySelectorAll('.system').forEach(button=>{
+   button.classList.toggle(
+    'active',button.dataset.system==='muscles'
+   );
+  });
+
+  controls.update();
+
+  loading.style.display='none';
+
+  status.textContent=
+  'Model loaded successfully • '+Object.keys(catalog).length+
+  ' anatomy structures';
+
+  document.getElementById('partName').textContent=
+  'Human Muscular System';
+
+  document.getElementById('partInfo').textContent=
+  'Select an individual structure in the 3D model to explore its anatomical name and classification.';
+
+ }catch(error){
+
+  console.error(error);
+
+  loading.innerHTML=
+  'Unable to load the anatomy model.<br><br>'+
+  'Check your internet connection and refresh the page.';
+
+  status.textContent='Model loading failed: '+error.message;
+
+ }
+
+}
+
+// System controls
+
+document.querySelectorAll('.system').forEach(button=>{
+
+ button.addEventListener('click',()=>{
+
+  const name=button.dataset.system;
+  const group=systems[name];
+
+  if(!group)return;
+
+  group.visible=!group.visible;
+  button.classList.toggle('active',group.visible);
+
+ });
+
+});
+
+window.showAll=()=>{
+
+ Object.entries(systems).forEach(([name,group])=>{
+  group.visible=true;
+ });
+
+ document.querySelectorAll('.system').forEach(button=>{
+  button.classList.add('active');
+ });
 
 };
 
-const pickables=[];
+window.hideAll=()=>{
 
-function addMesh(key,geometry,material,x,y,z,sx=1,sy=1,sz=1){
+ Object.values(systems).forEach(group=>{
+  group.visible=false;
+ });
 
- const mesh=new THREE.Mesh(geometry,material);
+ document.querySelectorAll('.system').forEach(button=>{
+  button.classList.remove('active');
+ });
 
- mesh.position.set(x,y,z);
- mesh.scale.set(sx,sy,sz);
-
- if(key){
-  mesh.userData.part=key;
-  pickables.push(mesh);
- }
-
- body.add(mesh);
- return mesh;
-}
-
-function sphere(key,x,y,z,sx,sy,sz,material=skin){
- return addMesh(
-  key,
-  new THREE.SphereGeometry(1,24,18),
-  material,x,y,z,sx,sy,sz
- );
-}
-
-function limb(key,x1,y1,z1,x2,y2,z2,r1,r2,material=skin){
-
- const a=new THREE.Vector3(x1,y1,z1);
- const b=new THREE.Vector3(x2,y2,z2);
- const direction=new THREE.Vector3().subVectors(b,a);
-
- const geometry=new THREE.CylinderGeometry(
-  r2,r1,direction.length(),20
- );
-
- const mesh=addMesh(
-  key,geometry,material,
-  ...a.clone().add(b).multiplyScalar(.5).toArray()
- );
-
- mesh.quaternion.setFromUnitVectors(
-  new THREE.Vector3(0,1,0),
-  direction.clone().normalize()
- );
-
- return mesh;
-}
-
-// Basic anatomical body foundation
-
-sphere(null,0,4.9,0,.34,.43,.31);
-limb(null,0,4.35,0,0,4.58,0,.14,.15);
-
-sphere(null,0,3.75,0,.67,.7,.34);
-sphere(null,0,2.95,0,.49,.59,.29);
-sphere(null,0,2.28,0,.48,.35,.3);
-
-// Arms and legs foundation
-
-for(const s of [-1,1]){
-
- sphere(null,s*.72,4.05,0,.27,.3,.27);
-
- limb(null,s*.72,3.95,0,s*.91,3.15,0,.18,.14);
-
- limb(null,s*.91,3.15,0,s*1.02,2.38,0,.13,.10);
-
- sphere(null,s*1.02,2.30,0,.12,.18,.11);
-
- limb(null,s*.25,2.18,0,s*.29,1.15,0,.23,.17);
-
- sphere(null,s*.29,1.08,0,.17,.18,.17);
-
- limb(null,s*.29,1.0,0,s*.31,.22,0,.14,.10);
-
- sphere(null,s*.31,.18,.10,.17,.13,.28);
-}
-
-// FRONT MUSCLE LAYER
-
-// Chest
-for(const s of [-1,1]){
- sphere('chest',s*.32,3.93,.315,.34,.27,.12,muscleLight);
-}
-
-// Shoulder anterior
-for(const s of [-1,1]){
- sphere('deltoid',s*.72,4.05,.20,.24,.28,.17,muscleMat);
-}
-
-// Biceps
-for(const s of [-1,1]){
- sphere('biceps',s*.83,3.55,.18,.15,.34,.14,muscleLight);
-}
-
-// Forearm flexor regions
-for(const s of [-1,1]){
- sphere('forearm',s*.98,2.78,.13,.13,.36,.11,muscleMat);
-}
-
-// Rectus abdominis
-for(const s of [-1,1]){
- for(let i=0;i<3;i++){
-  sphere('abs',s*.14,3.12-i*.20,.285,.12,.085,.055,muscleLight);
- }
-}
-
-// External obliques
-for(const s of [-1,1]){
- sphere('oblique',s*.40,2.95,.22,.12,.36,.08,muscleMat);
-}
-
-// Quadriceps
-for(const s of [-1,1]){
- sphere('quadriceps',s*.28,1.72,.17,.19,.43,.14,muscleLight);
- sphere('quadriceps',s*.19,1.65,.25,.12,.32,.09,muscleMat);
-}
-
-// FRONT CALVES
-for(const s of [-1,1]){
- sphere('soleus',s*.30,.65,.12,.12,.32,.11,muscleMat);
-}
-
-// BACK MUSCLE LAYER
-
-// Trapezius region
-sphere(null,0,4.12,-.27,.38,.30,.12,muscleDark);
-
-// Rear deltoids
-for(const s of [-1,1]){
- sphere('deltoid',s*.72,4.05,-.20,.23,.27,.16,muscleDark);
-}
-
-// Triceps
-for(const s of [-1,1]){
- sphere('triceps',s*.83,3.55,-.17,.16,.36,.13,muscleLight);
-}
-
-// Forearm extensors
-for(const s of [-1,1]){
- sphere('forearm',s*.98,2.78,-.13,.13,.35,.11,muscleDark);
-}
-
-// Gluteus maximus
-for(const s of [-1,1]){
- sphere('glute',s*.25,2.24,-.32,.25,.24,.13,muscleLight);
-}
-
-// Hamstrings
-for(const s of [-1,1]){
- sphere('hamstrings',s*.28,1.65,-.17,.17,.43,.13,muscleDark);
-}
-
-// Gastrocnemius
-for(const s of [-1,1]){
- sphere('calf',s*.30,.75,-.16,.15,.30,.13,muscleLight);
-}
-
-// Ground
-
-const ground=new THREE.Mesh(
- new THREE.CircleGeometry(3,48),
- new THREE.MeshStandardMaterial({color:0x17232e})
-);
-
-ground.rotation.x=-Math.PI/2;
-ground.position.y=.02;
-scene.add(ground);
+};
 
 // Selection
 
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
-function selectPart(event){
+function selectStructure(event){
 
  const rect=renderer.domElement.getBoundingClientRect();
 
@@ -440,83 +417,102 @@ function selectPart(event){
 
  raycaster.setFromCamera(pointer,camera);
 
- const hits=raycaster.intersectObjects(pickables);
+ const hits=raycaster.intersectObject(model,true);
 
  if(!hits.length)return;
 
- const key=hits[0].object.userData.part;
- const data=anatomy[key];
+ const object=hits[0].object;
 
- if(!data)return;
+ let key=object.name;
 
- document.getElementById('partName').textContent=data.name;
- document.getElementById('partInfo').textContent=data.info;
- document.getElementById('extra').textContent=data.extra;
-}
-
-renderer.domElement.addEventListener('click',selectPart);
-
-// Front and back view
-
-window.setView=(view)=>{
-
- if(view==='front'){
-  camera.position.set(0,2.7,8);
-  document.getElementById('frontBtn').classList.add('active');
-  document.getElementById('backBtn').classList.remove('active');
- }else{
-  camera.position.set(0,2.7,-8);
-  document.getElementById('backBtn').classList.add('active');
-  document.getElementById('frontBtn').classList.remove('active');
+ if(!catalog[key]){
+  let parent=object.parent;
+  while(parent && !catalog[parent.name]){
+   parent=parent.parent;
+  }
+  if(parent)key=parent.name;
  }
 
- controls.target.set(0,2.6,0);
- controls.update();
-};
+ const info=catalog[key];
 
-// Reset
+ if(!info){
+
+  document.getElementById('partName').textContent=
+  object.name || 'Selected Structure';
+
+  document.getElementById('partInfo').textContent=
+  'This model component is selectable, but its catalog entry was not found.';
+
+  return;
+ }
+
+ document.getElementById('partName').textContent=info.label;
+ document.getElementById('partInfo').textContent=
+ 'Selected anatomical structure: '+info.label+'.';
+
+ document.getElementById('extra').textContent=
+ 'System: '+info.system+
+ ' | Category: '+(info.category || 'Anatomical structure')+
+ ' | Structure ID: '+info.key;
+
+}
+
+renderer.domElement.addEventListener('click',selectStructure);
+
+// Camera controls
 
 window.resetView=()=>{
 
- camera.position.set(0,2.7,8);
- controls.target.set(0,2.6,0);
+ if(!model)return;
+
+ camera.position.copy(originalCamera);
+ controls.target.set(0,controls.target.y,0);
  controls.autoRotate=false;
  controls.update();
 
- document.getElementById('frontBtn').classList.add('active');
- document.getElementById('backBtn').classList.remove('active');
-};
+ document.getElementById('rotateBtn').classList.remove('active');
 
-// Auto rotation
+};
 
 window.toggleRotation=()=>{
+
  controls.autoRotate=!controls.autoRotate;
+
+ document.getElementById('rotateBtn').classList.toggle(
+  'active',controls.autoRotate
+ );
+
 };
 
-// Animation
+// Render
 
 function animate(){
 
  requestAnimationFrame(animate);
+
  controls.update();
  renderer.render(scene,camera);
+
 }
 
 animate();
 
-// Responsive
+// Resize
 
 window.addEventListener('resize',()=>{
 
- const w=viewer.clientWidth;
- const h=viewer.clientHeight;
+ const width=viewer.clientWidth;
+ const height=viewer.clientHeight;
 
- camera.aspect=w/h;
+ camera.aspect=width/height;
  camera.updateProjectionMatrix();
- renderer.setSize(w,h);
+
+ renderer.setSize(width,height);
+
 });
 
-</script>
+loadAnatomy();
 
+</script>
 </body>
 </html>
