@@ -11,29 +11,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --bg:#080b09;
-  --panel:#111713;
-  --panel2:#171f19;
-  --green:#b7ff43;
-  --muted:#849087;
-  --white:#f3f7f1;
-  --border:#263129;
+--bg:#080b09;
+--panel:#111713;
+--panel2:#171f19;
+--green:#b7ff43;
+--muted:#849087;
+--white:#f3f7f1;
+--border:#263129;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-  padding-bottom:90px;
+margin:0;background:var(--bg);color:var(--white);
+font-family:Inter,Arial,sans-serif;padding-bottom:90px;
 }
 header{
-  padding:22px 20px 15px;
-  display:flex;justify-content:space-between;align-items:center;
+padding:22px 20px 15px;
+display:flex;justify-content:space-between;align-items:center;
 }
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{
-  width:39px;height:39px;background:var(--green);
-  color:#10170b;border-radius:12px;display:grid;
-  place-items:center;font-size:22px;font-weight:900;
+width:39px;height:39px;background:var(--green);
+color:#10170b;border-radius:12px;display:grid;
+place-items:center;font-size:22px;font-weight:900;
 }
 .logo-name{font-size:16px;font-weight:800;letter-spacing:-.5px}
 .logo-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
@@ -44,61 +43,60 @@ h1{font-size:31px;line-height:1.17;margin:12px 0 8px;letter-spacing:-1.5px}
 h1 span{color:var(--green)}
 .sub{font-size:12px;color:var(--muted);line-height:1.7}
 .hero{
-  margin-top:22px;padding:21px;border:1px solid #35472e;
-  border-radius:20px;background:
-  radial-gradient(ellipse at 90% 10%,#344a263d,transparent 55%),
-  linear-gradient(145deg,#19221a,#101511);
-  position:relative;overflow:hidden;
+margin-top:22px;padding:21px;border:1px solid #35472e;
+border-radius:20px;background:
+radial-gradient(ellipse at 90% 10%,#344a263d,transparent 55%),
+linear-gradient(145deg,#19221a,#101511);
+position:relative;overflow:hidden;
 }
 .hero:after{
-  content:"✳";position:absolute;right:13px;top:15px;
-  font-size:95px;color:#b7ff4318;
+content:"✳";position:absolute;right:13px;top:15px;
+font-size:95px;color:#b7ff4318;
 }
 .hero h2{font-size:19px;margin:12px 0 7px}
 .hero p{font-size:11px;color:#aab5aa;line-height:1.6;max-width:240px}
 .primary{
-  border:0;background:var(--green);color:#10170b;
-  padding:13px 17px;border-radius:10px;font-weight:800;
-  font-size:11px;margin-top:9px;cursor:pointer;
+border:0;background:var(--green);color:#10170b;
+padding:13px 17px;border-radius:10px;font-weight:800;
+font-size:11px;margin-top:9px;cursor:pointer;
 }
 .section-title{
-  display:flex;justify-content:space-between;align-items:center;
-  margin:27px 0 13px;font-size:15px;font-weight:800;
+display:flex;justify-content:space-between;align-items:center;
+margin:27px 0 13px;font-size:15px;font-weight:800;
 }
 .section-title small{font-size:10px;color:var(--muted);font-weight:500}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{
-  padding:15px;background:var(--panel);
-  border:1px solid var(--border);border-radius:14px;
+padding:15px;background:var(--panel);
+border:1px solid var(--border);border-radius:14px;
 }
 .stat-label{font-size:10px;color:var(--muted)}
 .stat-value{font-size:23px;font-weight:800;margin-top:10px}
 .stat-value span{font-size:10px;color:var(--green)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{
-  background:var(--panel);border:1px solid var(--border);
-  padding:16px;border-radius:15px;cursor:pointer;
-  transition:.2s;
+background:var(--panel);border:1px solid var(--border);
+padding:16px;border-radius:15px;cursor:pointer;transition:.2s;
 }
 .card:active{transform:scale(.97)}
 .card-icon{font-size:24px;margin-bottom:13px}
 .card h3{font-size:12px;margin:0 0 6px}
 .card p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}
 .panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:16px;margin-top:12px;
+background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:16px;margin-top:12px;
 }
 #chatMessages{
-  display:flex;flex-direction:column;gap:12px;
-  margin:16px 0;max-height:55vh;overflow-y:auto;
+display:flex;flex-direction:column;gap:12px;
+margin:16px 0;max-height:55vh;overflow-y:auto;
 }
 .msg{padding:12px;border-radius:13px;font-size:12px;line-height:1.6;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot{background:#1b271b;border:1px solid #35472e;align-self:flex-start}
 .user{background:#b7ff43;color:#10170b;align-self:flex-end}
 .chat-input{display:flex;gap:8px}
 .chat-input input{
-  min-width:0;flex:1;background:#080b09;border:1px solid var(--border);
-  color:white;border-radius:10px;padding:12px;font-size:12px;outline:none;
+min-width:0;flex:1;background:#080b09;border:1px solid var(--border);
+color:white;border-radius:10px;padding:12px;font-size:12px;outline:none;
 }
 .chat-input button{background:var(--green);border:0;border-radius:10px;padding:0 16px;font-weight:900;cursor:pointer}
 .chat-input button:disabled{opacity:.5}
@@ -107,54 +105,47 @@ h1 span{color:var(--green)}
 .page-heading{font-size:24px;font-weight:800;margin:15px 0 7px}
 .info{font-size:12px;color:var(--muted);line-height:1.7}
 
-/* Intelligence mode styles */
 .mode-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:12px;
+display:grid;grid-template-columns:1fr 1fr;
+gap:9px;margin-top:12px;
 }
 .mode-button{
-  text-align:left;
-  background:var(--panel);
-  color:var(--white);
-  border:1px solid var(--border);
-  padding:13px 11px;
-  border-radius:12px;
-  cursor:pointer;
-  min-width:0;
+text-align:left;background:var(--panel);
+color:var(--white);border:1px solid var(--border);
+padding:13px 11px;border-radius:12px;cursor:pointer;
+min-width:0;
 }
-.mode-button strong{
-  display:block;
-  font-size:11px;
-  margin-bottom:5px;
-}
-.mode-button small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  line-height:1.5;
-}
-.mode-button.active{
-  background:#1b271b;
-  border:1px solid var(--green);
-}
+.mode-button strong{display:block;font-size:11px;margin-bottom:5px}
+.mode-button small{display:block;color:var(--muted);font-size:9px;line-height:1.5}
+.mode-button.active{background:#1b271b;border:1px solid var(--green)}
 .mode-button.active strong{color:var(--green)}
-.mode-status{
-  color:var(--green);
-  font-size:10px;
-  margin-top:11px;
+.mode-status{color:var(--green);font-size:10px;margin-top:11px}
+
+.anatomy-card{
+margin-top:20px;padding:20px;border:1px solid #40572b;
+border-radius:18px;
+background:linear-gradient(145deg,#19251b,#101713);
 }
+.anatomy-card h2{font-size:19px;margin:10px 0}
+.anatomy-card p{font-size:11px;color:#aab5aa;line-height:1.7}
+.anatomy-icon{font-size:38px}
+.anatomy-link{
+display:inline-block;background:var(--green);
+color:#10170b;text-decoration:none;
+font-size:11px;font-weight:800;
+padding:13px 16px;border-radius:10px;margin-top:10px;
+}
+
 .bottom{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#0e130fef;border-top:1px solid var(--border);
-  display:flex;justify-content:space-around;padding:11px 3px 17px;
-  backdrop-filter:blur(15px);z-index:5;
+position:fixed;bottom:0;left:0;right:0;
+background:#0e130fef;border-top:1px solid var(--border);
+display:flex;justify-content:space-around;
+padding:11px 2px 17px;backdrop-filter:blur(15px);z-index:5;
 }
 .nav{
-  border:0;background:none;color:var(--muted);
-  font-size:9px;display:flex;flex-direction:column;
-  align-items:center;gap:5px;cursor:pointer;
+border:0;background:none;color:var(--muted);
+font-size:9px;display:flex;flex-direction:column;
+align-items:center;gap:5px;cursor:pointer;
 }
 .nav b{font-size:20px;font-weight:500}
 .nav.active{color:var(--green)}
@@ -163,145 +154,158 @@ footer{text-align:center;color:#59645b;font-size:9px;margin:30px 0 15px}
 </head>
 
 <body>
+
 <header>
- <div class="logo">
-  <div class="logo-icon">F</div>
-  <div>
-   <div class="logo-name">FITNESS INTELLIGENCE</div>
-   <div class="logo-sub">HUMAN PERFORMANCE LAB</div>
-  </div>
- </div>
- <div class="status">● LOCAL AI MODE</div>
+<div class="logo">
+<div class="logo-icon">F</div>
+<div>
+<div class="logo-name">FITNESS INTELLIGENCE</div>
+<div class="logo-sub">HUMAN PERFORMANCE LAB</div>
+</div>
+</div>
+<div class="status">● LOCAL AI MODE</div>
 </header>
 
 <main>
+
+<!-- HOME -->
+
 <section id="home" class="page active">
- <div class="eyebrow">YOUR PERSONAL SCIENCE ENGINE</div>
- <h1>Understand Your<br><span>Human Potential.</span></h1>
- <p class="sub">Explore the science of your body. From molecules to muscles, from nutrition to performance.</p>
+<div class="eyebrow">YOUR PERSONAL SCIENCE ENGINE</div>
+<h1>Understand Your<br><span>Human Potential.</span></h1>
+<p class="sub">Explore the science of your body. From molecules to muscles, from nutrition to performance.</p>
 
- <div class="hero">
-  <div class="eyebrow">✳ FITNESS INTELLIGENCE AI</div>
-  <h2>Your body. Your science.</h2>
-  <p>Ask questions. Explore biology. Understand the science behind every movement.</p>
-  <button class="primary" onclick="showPage('chat')">EXPLORE AI ASSISTANT ↗</button>
- </div>
+<div class="hero">
+<div class="eyebrow">✳ FITNESS INTELLIGENCE AI</div>
+<h2>Your body. Your science.</h2>
+<p>Ask questions. Explore biology. Understand the science behind every movement.</p>
+<button class="primary" onclick="showPage('chat')">EXPLORE AI ASSISTANT ↗</button>
+</div>
 
- <div class="section-title">Performance Overview <small>DEMO DATA</small></div>
- <div class="stats">
-  <div class="stat"><div class="stat-label">DAILY CALORIES</div><div class="stat-value">2,200 <span>KCAL</span></div></div>
-  <div class="stat"><div class="stat-label">PROTEIN TARGET</div><div class="stat-value">120 <span>GRAMS</span></div></div>
-  <div class="stat"><div class="stat-label">BODY SCIENCE</div><div class="stat-value">∞ <span>EXPLORE</span></div></div>
-  <div class="stat"><div class="stat-label">KNOWLEDGE AREAS</div><div class="stat-value">08 <span>DOMAINS</span></div></div>
- </div>
+<div class="section-title">Performance Overview <small>DEMO DATA</small></div>
+<div class="stats">
+<div class="stat"><div class="stat-label">DAILY CALORIES</div><div class="stat-value">2,200 <span>KCAL</span></div></div>
+<div class="stat"><div class="stat-label">PROTEIN TARGET</div><div class="stat-value">120 <span>GRAMS</span></div></div>
+<div class="stat"><div class="stat-label">BODY SCIENCE</div><div class="stat-value">∞ <span>EXPLORE</span></div></div>
+<div class="stat"><div class="stat-label">KNOWLEDGE AREAS</div><div class="stat-value">08 <span>DOMAINS</span></div></div>
+</div>
 
- <div class="section-title">Explore Intelligence <small>KNOWLEDGE HUB</small></div>
- <div class="cards">
-  <div class="card" onclick="showPage('biology')"><div class="card-icon">🧬</div><h3>Human Biology</h3><p>Cells, DNA, proteins and molecular science.</p></div>
-  <div class="card" onclick="showPage('nutrition')"><div class="card-icon">⚗️</div><h3>Nutrition Lab</h3><p>Vitamins, minerals and nutrients.</p></div>
-  <div class="card" onclick="showPage('performance')"><div class="card-icon">🏋️</div><h3>Performance Lab</h3><p>Muscle growth, strength and endurance.</p></div>
-  <div class="card" onclick="showPage('chat')"><div class="card-icon">✳</div><h3>AI Assistant</h3><p>Ask your fitness science questions.</p></div>
- </div>
+<!-- HUMAN X NEW SECTION -->
+
+<div class="section-title">Explore Human Anatomy <small>3D EXPLORER</small></div>
+
+<div class="anatomy-card">
+<div class="anatomy-icon">🧬</div>
+<div class="eyebrow">INTERACTIVE ANATOMY EXPERIENCE</div>
+<h2>HUMAN-X 3D</h2>
+<p>Explore the human body in interactive 3D. Discover muscles, bones and anatomical structures. Rotate the model and select body parts to learn their functions.</p>
+<a class="anatomy-link" href="human-x.html">EXPLORE HUMAN-X 3D ↗</a>
+</div>
+
+<div class="section-title">Explore Intelligence <small>KNOWLEDGE HUB</small></div>
+<div class="cards">
+<div class="card" onclick="showPage('biology')"><div class="card-icon">🧬</div><h3>Human Biology</h3><p>Cells, DNA, proteins and molecular science.</p></div>
+<div class="card" onclick="showPage('nutrition')"><div class="card-icon">⚗️</div><h3>Nutrition Lab</h3><p>Vitamins, minerals and nutrients.</p></div>
+<div class="card" onclick="showPage('performance')"><div class="card-icon">🏋️</div><h3>Performance Lab</h3><p>Muscle growth, strength and endurance.</p></div>
+<div class="card" onclick="showPage('chat')"><div class="card-icon">✳</div><h3>AI Assistant</h3><p>Ask your fitness science questions.</p></div>
+</div>
 </section>
+
+<!-- AI CHAT -->
 
 <section id="chat" class="page">
- <div class="eyebrow">YOUR SCIENTIFIC COMPANION</div>
- <div class="page-heading">AI Assistant <span style="color:var(--green)">✳</span></div>
- <p class="info">Powered by your local Qwen 2.5 3B model.</p>
+<div class="eyebrow">YOUR SCIENTIFIC COMPANION</div>
+<div class="page-heading">AI Assistant <span style="color:var(--green)">✳</span></div>
+<p class="info">Powered by your local Qwen 2.5 3B model.</p>
 
- <div class="section-title">Choose Intelligence Mode</div>
- <p class="info">Select how deeply you want your AI to explain the science.</p>
+<div class="section-title">Choose Intelligence Mode</div>
+<p class="info">Select how deeply you want your AI to explain the science.</p>
 
- <div class="mode-grid">
-  <button class="mode-button active" data-mode="basic" onclick="setMode('basic')">
-   <strong>◉ Basic Explanation</strong>
-   <small>Simple language and easy examples.</small>
-  </button>
-  <button class="mode-button" data-mode="advanced" onclick="setMode('advanced')">
-   <strong>🧬 Advanced Biology</strong>
-   <small>Detailed physiology and biochemistry.</small>
-  </button>
-  <button class="mode-button" data-mode="molecular" onclick="setMode('molecular')">
-   <strong>⚛ Molecular Mechanism</strong>
-   <small>Cellular pathways and molecular detail.</small>
-  </button>
-  <button class="mode-button" data-mode="evidence" onclick="setMode('evidence')">
-   <strong>🔬 Evidence & Research</strong>
-   <small>Scientific evidence and limitations.</small>
-  </button>
- </div>
+<div class="mode-grid">
+<button class="mode-button active" data-mode="basic" onclick="setMode('basic')"><strong>◉ Basic Explanation</strong><small>Simple language and easy examples.</small></button>
+<button class="mode-button" data-mode="advanced" onclick="setMode('advanced')"><strong>🧬 Advanced Biology</strong><small>Detailed physiology and biochemistry.</small></button>
+<button class="mode-button" data-mode="molecular" onclick="setMode('molecular')"><strong>⚛ Molecular Mechanism</strong><small>Cellular pathways and molecular detail.</small></button>
+<button class="mode-button" data-mode="evidence" onclick="setMode('evidence')"><strong>🔬 Evidence & Research</strong><small>Scientific evidence and limitations.</small></button>
+</div>
 
- <div class="mode-status" id="modeStatus">ACTIVE MODE: BASIC EXPLANATION</div>
+<div class="mode-status" id="modeStatus">ACTIVE MODE: BASIC EXPLANATION</div>
 
- <div class="panel">
-  <div class="eyebrow">FITNESS INTELLIGENCE</div>
-  <div id="chatMessages">
-   <div class="msg bot">Hello! I'm Fitness Intelligence AI, running on your local device. Ask me anything about human biology, fitness, nutrition and exercise science. 🧬</div>
-  </div>
-  <div class="chat-input">
-   <input id="question" placeholder="Ask about fitness science..." autocomplete="off" />
-   <button id="sendButton" onclick="sendMessage()">➤</button>
-  </div>
- </div>
+<div class="panel">
+<div class="eyebrow">FITNESS INTELLIGENCE</div>
+<div id="chatMessages">
+<div class="msg bot">Hello! I'm Fitness Intelligence AI, running on your local device. Ask me anything about human biology, fitness, nutrition and exercise science. 🧬</div>
+</div>
+<div class="chat-input">
+<input id="question" placeholder="Ask about fitness science..." autocomplete="off"/>
+<button id="sendButton" onclick="sendMessage()">➤</button>
+</div>
+</div>
 
- <div class="section-title">Suggested topics</div>
- <div class="cards">
-  <div class="card" onclick="ask('Explain amino acids')"><h3>Amino Acids</h3><p>Explore protein building blocks.</p></div>
-  <div class="card" onclick="ask('Explain muscle growth')"><h3>Muscle Growth</h3><p>Understand hypertrophy.</p></div>
- </div>
+<div class="section-title">Suggested topics</div>
+<div class="cards">
+<div class="card" onclick="ask('Explain amino acids')"><h3>Amino Acids</h3><p>Explore protein building blocks.</p></div>
+<div class="card" onclick="ask('Explain muscle growth')"><h3>Muscle Growth</h3><p>Understand hypertrophy.</p></div>
+</div>
 </section>
+
+<!-- BIOLOGY -->
 
 <section id="biology" class="page">
- <div class="eyebrow">MOLECULAR KNOWLEDGE</div>
- <div class="page-heading">Human Biology 🧬</div>
- <p class="info">Explore the biological systems that power human performance.</p>
- <div class="cards">
-  <div class="card"><div class="card-icon">🧬</div><h3>DNA & RNA</h3><p>Genetics and gene expression.</p></div>
-  <div class="card"><div class="card-icon">🔬</div><h3>Proteins</h3><p>Structure and biological function.</p></div>
-  <div class="card"><div class="card-icon">⚡</div><h3>ATP & Energy</h3><p>Cellular energy systems.</p></div>
-  <div class="card"><div class="card-icon">🧪</div><h3>Enzymes</h3><p>Biochemical reactions.</p></div>
- </div>
+<div class="eyebrow">MOLECULAR KNOWLEDGE</div>
+<div class="page-heading">Human Biology 🧬</div>
+<p class="info">Explore the biological systems that power human performance.</p>
+<div class="cards">
+<div class="card"><div class="card-icon">🧬</div><h3>DNA & RNA</h3><p>Genetics and gene expression.</p></div>
+<div class="card"><div class="card-icon">🔬</div><h3>Proteins</h3><p>Structure and biological function.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>ATP & Energy</h3><p>Cellular energy systems.</p></div>
+<div class="card"><div class="card-icon">🧪</div><h3>Enzymes</h3><p>Biochemical reactions.</p></div>
+</div>
 </section>
+
+<!-- NUTRITION -->
 
 <section id="nutrition" class="page">
- <div class="eyebrow">NUTRITION SCIENCE</div>
- <div class="page-heading">Nutrition Lab ⚗️</div>
- <p class="info">Understand the compounds and nutrients that fuel the human body.</p>
- <div class="cards">
-  <div class="card"><div class="card-icon">🥩</div><h3>Proteins</h3><p>Amino acids and protein synthesis.</p></div>
-  <div class="card"><div class="card-icon">🥑</div><h3>Healthy Fats</h3><p>Fatty acids and lipid metabolism.</p></div>
-  <div class="card"><div class="card-icon">🍚</div><h3>Carbohydrates</h3><p>Glucose and glycogen.</p></div>
-  <div class="card"><div class="card-icon">💊</div><h3>Micronutrients</h3><p>Vitamins and essential minerals.</p></div>
- </div>
+<div class="eyebrow">NUTRITION SCIENCE</div>
+<div class="page-heading">Nutrition Lab ⚗️</div>
+<p class="info">Understand the compounds and nutrients that fuel the human body.</p>
+<div class="cards">
+<div class="card"><div class="card-icon">🥩</div><h3>Proteins</h3><p>Amino acids and protein synthesis.</p></div>
+<div class="card"><div class="card-icon">🥑</div><h3>Healthy Fats</h3><p>Fatty acids and lipid metabolism.</p></div>
+<div class="card"><div class="card-icon">🍚</div><h3>Carbohydrates</h3><p>Glucose and glycogen.</p></div>
+<div class="card"><div class="card-icon">💊</div><h3>Micronutrients</h3><p>Vitamins and essential minerals.</p></div>
+</div>
 </section>
 
+<!-- PERFORMANCE -->
+
 <section id="performance" class="page">
- <div class="eyebrow">HUMAN PERFORMANCE</div>
- <div class="page-heading">Performance Lab 🏋️</div>
- <p class="info">Explore strength, endurance, recovery and exercise physiology.</p>
- <div class="cards">
-  <div class="card"><div class="card-icon">💪</div><h3>Hypertrophy</h3><p>Muscle growth mechanisms.</p></div>
-  <div class="card"><div class="card-icon">🏃</div><h3>Endurance</h3><p>Aerobic and anaerobic systems.</p></div>
-  <div class="card"><div class="card-icon">❤️</div><h3>Cardio Science</h3><p>Heart rate and VO2 max.</p></div>
-  <div class="card"><div class="card-icon">😴</div><h3>Recovery</h3><p>Sleep and regeneration.</p></div>
- </div>
+<div class="eyebrow">HUMAN PERFORMANCE</div>
+<div class="page-heading">Performance Lab 🏋️</div>
+<p class="info">Explore strength, endurance, recovery and exercise physiology.</p>
+<div class="cards">
+<div class="card"><div class="card-icon">💪</div><h3>Hypertrophy</h3><p>Muscle growth mechanisms.</p></div>
+<div class="card"><div class="card-icon">🏃</div><h3>Endurance</h3><p>Aerobic and anaerobic systems.</p></div>
+<div class="card"><div class="card-icon">❤️</div><h3>Cardio Science</h3><p>Heart rate and VO2 max.</p></div>
+<div class="card"><div class="card-icon">😴</div><h3>Recovery</h3><p>Sleep and regeneration.</p></div>
+</div>
 </section>
 
 <footer>FITNESS INTELLIGENCE AI · SCIENCE FIRST · ALWAYS</footer>
+
 </main>
 
 <nav class="bottom">
- <button class="nav active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
- <button class="nav" data-page="chat" onclick="showPage('chat')"><b>✳</b>AI Chat</button>
- <button class="nav" data-page="biology" onclick="showPage('biology')"><b>🧬</b>Biology</button>
- <button class="nav" data-page="nutrition" onclick="showPage('nutrition')"><b>⚗</b>Nutrition</button>
- <button class="nav" data-page="performance" onclick="showPage('performance')"><b>↗</b>Performance</button>
+<button class="nav active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+<button class="nav" data-page="chat" onclick="showPage('chat')"><b>✳</b>AI Chat</button>
+<button class="nav" data-page="biology" onclick="showPage('biology')"><b>🧬</b>Biology</button>
+<button class="nav" data-page="nutrition" onclick="showPage('nutrition')"><b>⚗</b>Nutrition</button>
+<button class="nav" data-page="performance" onclick="showPage('performance')"><b>↗</b>Performance</button>
 </nav>
 
 <script>
-const API_URL = 'http://127.0.0.1:8080/v1/chat/completions';
+const API_URL='http://127.0.0.1:8080/v1/chat/completions';
 
-const SYSTEM_PROMPT = `
+const SYSTEM_PROMPT=`
 You are Fitness Intelligence AI, a scientifically rigorous educational assistant specializing in human biology, exercise science, sports nutrition and human performance.
 
 LANGUAGE:
@@ -315,9 +319,7 @@ SCIENTIFIC ACCURACY:
 - If uncertain, explicitly acknowledge uncertainty.
 - Distinguish established findings from emerging hypotheses.
 - Do not turn correlation into proof of causation.
-- Do not oversimplify complex biological processes.
 - Correct false assumptions politely.
-- Explain individual variation and limitations where relevant.
 
 EXPERTISE:
 - Human anatomy and physiology.
@@ -330,33 +332,22 @@ EXPERTISE:
 - Recovery, sleep and performance.
 
 MUSCLE GROWTH:
-- Explain mechanical tension, mechanotransduction and intracellular signalling.
-- Explain mTORC1 as an important regulator, not the only regulator of hypertrophy.
+- Explain mechanical tension and mechanotransduction.
+- Explain mTORC1 as an important regulator, not the only regulator.
 - Explain muscle protein synthesis and breakdown.
 - Explain satellite cells and myonuclei accurately.
 - Do not claim muscle damage or soreness is necessary for growth.
-- Do not claim adult human hypertrophy normally requires an increase in fibre number.
 - Distinguish muscle hypertrophy from neural strength adaptations.
-- Explain that short-term protein synthesis does not automatically guarantee long-term hypertrophy.
 
 NUTRITION:
 - Explain protein intake in relation to body mass and individual needs.
 - 1.6–2.2 g/kg/day is a commonly useful range for many resistance-trained adults, not a universal requirement.
-- Do not claim low protein automatically causes muscle loss in everyone.
-- Nitrogen balance is not a direct measurement of muscle growth.
-- Explain energy intake, carbohydrates, dietary fat and micronutrients when relevant.
+- Explain energy intake, carbohydrates, dietary fat and micronutrients.
 
 RECOVERY:
 - Explain sleep, rest, nutrition and training load.
 - Do not claim growth hormone alone causes muscle growth.
-- Do not claim protein synthesis only happens during sleep.
 - Soreness is not required for effective training.
-
-REASONING:
-- Identify variables when comparing people or training methods.
-- Avoid guaranteeing exact muscle gains.
-- Separate short-term responses from long-term adaptations.
-- Use conditional language when appropriate.
 
 EVIDENCE:
 - Never fabricate references or DOI numbers.
@@ -367,179 +358,136 @@ SAFETY:
 - Provide educational information, not medical diagnoses.
 - Do not prescribe anabolic steroid cycles or unsafe drug protocols.
 - Recommend qualified healthcare professionals for medical concerns.
-- Do not recommend extreme diets or dangerous exercise practices.
 
 FINAL PRINCIPLE:
 Be accurate, evidence-based, clear and honest about scientific uncertainty.
 `;
 
-const MODE_INSTRUCTIONS = {
-  basic: `
-CURRENT MODE: BASIC EXPLANATION.
-- Explain concepts in simple, accessible English.
-- Assume the reader is a beginner.
-- Use everyday examples and analogies when useful.
-- Define scientific terms in simple words.
-- Avoid unnecessary technical details.
-- Keep answers concise but scientifically correct.
-`,
-
-  advanced: `
-CURRENT MODE: ADVANCED BIOLOGY.
-- Give detailed explanations of human physiology, anatomy and biochemistry.
-- Explain relevant organs, tissues, cells and physiological systems.
-- Describe the sequence of biological events.
-- Use appropriate scientific terminology and define complex terms.
-- Connect molecular processes to whole-body adaptations.
-`,
-
-  molecular: `
-CURRENT MODE: MOLECULAR MECHANISM.
-- Prioritize molecular and cellular mechanisms.
-- Explain relevant receptors, enzymes, proteins and signalling pathways.
-- Discuss mTORC1, AMPK, IGF-1, Akt, mechanotransduction and protein synthesis when relevant.
-- Explain cause-and-effect relationships carefully.
-- Distinguish established molecular mechanisms from proposed mechanisms.
-- Organize complex explanations in logical steps.
-- Avoid pretending that a simplified pathway represents the entire biological process.
-`,
-
-  evidence: `
-CURRENT MODE: EVIDENCE AND RESEARCH.
-- Evaluate claims according to the strength and limitations of scientific evidence.
-- Distinguish randomized controlled trials, observational studies, meta-analyses, systematic reviews and mechanistic studies.
-- Explain whether evidence is strong, moderate, limited, mixed or uncertain when justified.
-- Discuss study limitations, confounding factors and generalizability.
-- Never invent research papers, authors, journals, publication dates or DOI numbers.
-- If you cannot verify a specific paper, say so.
-- Separate scientific consensus from emerging research and speculation.
-`
+const MODE_INSTRUCTIONS={
+basic:`CURRENT MODE: BASIC EXPLANATION.
+Explain concepts in simple English. Assume the reader is a beginner. Use everyday examples. Define scientific terms. Keep answers concise and accurate.`,
+advanced:`CURRENT MODE: ADVANCED BIOLOGY.
+Give detailed explanations of anatomy, physiology and biochemistry. Explain tissues, organs, cells and physiological systems. Connect molecular processes to whole-body adaptations.`,
+molecular:`CURRENT MODE: MOLECULAR MECHANISM.
+Prioritize molecular and cellular mechanisms. Explain receptors, enzymes, proteins, mTORC1, AMPK, IGF-1 and mechanotransduction where relevant. Distinguish established mechanisms from hypotheses.`,
+evidence:`CURRENT MODE: EVIDENCE AND RESEARCH.
+Evaluate claims according to scientific evidence. Distinguish trials, observational studies and meta-analyses. Explain limitations. Never invent research papers or DOI numbers.`
 };
 
-let activeMode = 'basic';
-let chatHistory = [];
-let isGenerating = false;
+let activeMode='basic';
+let chatHistory=[];
+let isGenerating=false;
 
 function setMode(mode){
- if(!MODE_INSTRUCTIONS[mode])return;
+if(!MODE_INSTRUCTIONS[mode])return;
+activeMode=mode;
 
- activeMode = mode;
+document.querySelectorAll('.mode-button').forEach(button=>{
+button.classList.toggle('active',button.dataset.mode===mode);
+});
 
- document.querySelectorAll('.mode-button').forEach(button=>{
-   button.classList.toggle('active',button.dataset.mode===mode);
- });
+const names={
+basic:'BASIC EXPLANATION',
+advanced:'ADVANCED BIOLOGY',
+molecular:'MOLECULAR MECHANISM',
+evidence:'EVIDENCE & RESEARCH'
+};
 
- const names = {
-   basic:'BASIC EXPLANATION',
-   advanced:'ADVANCED BIOLOGY',
-   molecular:'MOLECULAR MECHANISM',
-   evidence:'EVIDENCE & RESEARCH'
- };
-
- document.getElementById('modeStatus').textContent =
-   'ACTIVE MODE: '+names[mode];
+document.getElementById('modeStatus').textContent='ACTIVE MODE: '+names[mode];
 }
 
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
- window.scrollTo(0,0);
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.nav').forEach(n=>{
+n.classList.toggle('active',n.dataset.page===id);
+});
+
+window.scrollTo(0,0);
 }
 
 function ask(q){
- document.getElementById('question').value=q;
- showPage('chat');
- sendMessage();
+document.getElementById('question').value=q;
+showPage('chat');
+sendMessage();
 }
 
 async function sendMessage(){
- const input=document.getElementById('question');
- const button=document.getElementById('sendButton');
- const q=input.value.trim();
+const input=document.getElementById('question');
+const button=document.getElementById('sendButton');
+const q=input.value.trim();
 
- if(!q || isGenerating)return;
+if(!q||isGenerating)return;
 
- const box=document.getElementById('chatMessages');
+const box=document.getElementById('chatMessages');
 
- const user=document.createElement('div');
- user.className='msg user';
- user.textContent=q;
- box.appendChild(user);
+const user=document.createElement('div');
+user.className='msg user';
+user.textContent=q;
+box.appendChild(user);
 
- const reply=document.createElement('div');
- reply.className='msg bot';
- reply.textContent='🧬 Analyzing your question...';
- box.appendChild(reply);
+const reply=document.createElement('div');
+reply.className='msg bot';
+reply.textContent='🧬 Analyzing your question...';
+box.appendChild(reply);
 
- input.value='';
- isGenerating=true;
- button.disabled=true;
- box.scrollTop=box.scrollHeight;
+input.value='';
+isGenerating=true;
+button.disabled=true;
+box.scrollTop=box.scrollHeight;
 
- const messages=[
-   {
-     role:'system',
-     content:SYSTEM_PROMPT + '\n\n' + MODE_INSTRUCTIONS[activeMode]
-   },
-   ...chatHistory,
-   {role:'user',content:q}
- ];
+const messages=[
+{role:'system',content:SYSTEM_PROMPT+'\n\n'+MODE_INSTRUCTIONS[activeMode]},
+...chatHistory,
+{role:'user',content:q}
+];
 
- try {
-   const response=await fetch(API_URL,{
-     method:'POST',
-     headers:{
-       'Content-Type':'application/json'
-     },
-     body:JSON.stringify({
-       model:'qwen2.5-3b-instruct',
-       messages:messages,
-       temperature:0.25,
-       max_tokens:900,
-       stream:false
-     })
-   });
+try{
+const response=await fetch(API_URL,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+model:'qwen2.5-3b-instruct',
+messages:messages,
+temperature:0.25,
+max_tokens:900,
+stream:false
+})
+});
 
-   if(!response.ok){
-     const errorText=await response.text();
-     throw new Error('Server error '+response.status+': '+errorText.slice(0,300));
-   }
-
-   const data=await response.json();
-   const answer=data.choices?.[0]?.message?.content;
-
-   if(!answer){
-     throw new Error('No answer received from local AI.');
-   }
-
-   reply.textContent=answer;
-
-   chatHistory.push(
-     {role:'user',content:q},
-     {role:'assistant',content:answer}
-   );
-
- } catch(error) {
-   reply.textContent=
-     '⚠️ Connection Error: '+error.message+
-     '\n\nMake sure Termux and the local AI server are running.';
-
-   console.error('Local AI error:',error);
- }
-
- isGenerating=false;
- button.disabled=false;
- input.focus();
- box.scrollTop=box.scrollHeight;
+if(!response.ok){
+const errorText=await response.text();
+throw new Error('Server error '+response.status+': '+errorText.slice(0,300));
 }
 
-document.getElementById('question').addEventListener('keydown',e=>{
- if(e.key==='Enter'){
-   e.preventDefault();
-   sendMessage();
- }
+const data=await response.json();
+const answer=data.choices?.[0]?.message?.content;
+
+if(!answer)throw new Error('No answer received from local AI.');
+
+reply.textContent=answer;
+
+chatHistory.push(
+{role:'user',content:q},
+{role:'assistant',content:answer}
+);
+
+}catch(error){
+reply.textContent='⚠️ Connection Error: '+error.message+
+'\n\nMake sure Termux and the local AI server are running.';
+console.error('Local AI error:',error);
+}
+
+isGenerating=false;
+button.disabled=false;
+box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById('question').addEventListener('keydown',event=>{
+if(event.key==='Enter')sendMessage();
 });
 </script>
+
 </body>
 </html>
