@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,182 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d13">
 <title>HUMAN-X | Real Anatomy Explorer</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d13;color:#eaf2fa;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;padding:18px;
- background:#101923;border-bottom:1px solid #263747;
-}
+body{margin:0;background:#080d13;color:#eaf2fa;font-family:Arial,sans-serif}
+header{text-align:center;padding:18px;background:#101923;border-bottom:1px solid #263747}
 header h1{margin:0;color:#55d6be;letter-spacing:3px}
 header p{font-size:11px;color:#9aaebe}
 .layout{display:flex;flex-direction:column}
-#viewer{
- height:55vh;min-height:370px;
- position:relative;background:#0b121b;
-}
+#viewer{height:55vh;min-height:370px;position:relative;background:#0b121b;overflow:hidden;touch-action:none}
 #viewer canvas{display:block;width:100%;height:100%}
-#loading{
- position:absolute;inset:0;display:flex;
- align-items:center;justify-content:center;
- text-align:center;padding:25px;
- color:#55d6be;font-size:14px;
- background:#0b121b;z-index:2;
-}
-.hint{
- position:absolute;top:12px;left:12px;
- padding:9px;background:#142331dd;
- color:#b9cbd9;border-radius:8px;
- font-size:11px;pointer-events:none;
-}
-.panel{
- padding:17px;background:#101923;
- border-top:1px solid #263747;
-}
-.tag{
- display:inline-block;background:#18352f;
- color:#65e4c7;padding:6px 10px;
- border-radius:20px;font-size:11px;
-}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#55d6be;font-size:14px;background:#0b121b;z-index:2}
+.hint{position:absolute;top:12px;left:12px;padding:9px;background:#142331dd;color:#b9cbd9;border-radius:8px;font-size:11px;pointer-events:none;z-index:1}
+.panel{padding:17px;background:#101923;border-top:1px solid #263747}
+.tag{display:inline-block;background:#18352f;color:#65e4c7;padding:6px 10px;border-radius:20px;font-size:11px}
 h2{color:#55d6be;font-size:22px;margin:12px 0}
 p{color:#bdcbd8;font-size:14px;line-height:1.6}
-.controls{
- display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;
-}
-button{
- border:1px solid #315064;background:#172633;
- color:#eaf2fa;padding:11px 13px;
- border-radius:9px;font-size:12px;
-}
-button.active{
- background:#183b34;border-color:#55d6be;
- color:#65e4c7;
-}
-.systems{
- display:grid;grid-template-columns:1fr 1fr;
- gap:9px;margin-top:12px;
-}
-.system{
- text-align:left;padding:12px;
- border:1px solid #315064;background:#172633;
- color:#eaf2fa;border-radius:9px;
-}
-.system.active{
- border-color:#55d6be;background:#183b34;
- color:#65e4c7;
-}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:1px solid #315064;background:#172633;color:#eaf2fa;padding:11px 13px;border-radius:9px;font-size:12px;cursor:pointer}
+button.active{background:#183b34;border-color:#55d6be;color:#65e4c7}
+.systems{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.system{text-align:left;padding:12px;border:1px solid #315064;background:#172633;color:#eaf2fa;border-radius:9px}
+.system.active{border-color:#55d6be;background:#183b34;color:#65e4c7}
 .system small{display:block;color:#9aaebe;margin-top:5px}
-#extra{font-size:13px;color:#aebfce;line-height:1.7}
-#status{font-size:12px;color:#55d6be;margin:12px 0}
-footer{
- text-align:center;color:#718598;
- font-size:10px;padding:15px;line-height:1.6;
-}
-@media(min-width:850px){
- .layout{flex-direction:row;height:calc(100vh - 75px)}
- #viewer{height:auto;flex:1}
- .panel{
-  width:360px;overflow-y:auto;
-  border-top:0;border-left:1px solid #263747;
- }
-}
+#extra{font-size:13px;color:#aebfce;line-height:1.7;overflow-wrap:anywhere}
+#status{font-size:12px;color:#55d6be;margin:12px 0;overflow-wrap:anywhere}
+footer{text-align:center;color:#718598;font-size:10px;padding:15px;line-height:1.6}
+@media(min-width:850px){.layout{flex-direction:row;height:calc(100vh - 75px)}#viewer{height:auto;flex:1}.panel{width:360px;overflow-y:auto;border-top:0;border-left:1px solid #263747}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>HUMAN-X 3D</h1>
-<p>REAL HUMAN ANATOMY EXPLORER</p>
-</header>
-
+<header><h1>HUMAN-X 3D</h1><p>REAL HUMAN ANATOMY EXPLORER</p></header>
 <div class="layout">
-
-<div id="viewer">
-<div id="loading">Loading real 3D human anatomy...<br>Please wait.</div>
-<div class="hint">Drag to rotate • Pinch to zoom • Tap a structure</div>
+  <div id="viewer">
+    <div id="loading">Loading real 3D human anatomy...<br>Please wait.</div>
+    <div class="hint">Drag to rotate • Pinch to zoom • Tap a structure</div>
+  </div>
+  <div class="panel">
+    <span class="tag">ANATOMY INFORMATION</span>
+    <h2 id="partName">Human Anatomy</h2>
+    <p id="partInfo">Explore the human body by selecting individual anatomical structures.</p>
+    <div id="extra">Choose a structure in the 3D model.</div>
+    <div class="controls">
+      <button onclick="resetView()">Reset View</button>
+      <button id="rotateBtn" onclick="toggleRotation()">Auto Rotate</button>
+    </div>
+    <h3 style="font-size:14px;color:#55d6be">BODY SYSTEMS</h3>
+    <div class="systems">
+      <button class="system" data-system="skin">Skin <small>Outer body</small></button>
+      <button class="system" data-system="skeleton">Skeleton <small>Bones</small></button>
+      <button class="system active" data-system="muscles">Muscles <small>Muscular system</small></button>
+      <button class="system" data-system="organs">Organs <small>Internal organs</small></button>
+      <button class="system" data-system="vessels">Blood Vessels <small>Arteries and veins</small></button>
+      <button class="system" data-system="nerves">Nervous System <small>Nerves</small></button>
+    </div>
+    <div class="controls">
+      <button onclick="showAll()">Show All</button>
+      <button onclick="hideAll()">Hide All</button>
+    </div>
+    <div id="status">Waiting for model...</div>
+  </div>
 </div>
-
-<div class="panel">
-
-<span class="tag">ANATOMY INFORMATION</span>
-
-<h2 id="partName">Human Anatomy</h2>
-
-<p id="partInfo">
-Explore the human body by selecting individual anatomical structures.
-</p>
-
-<div id="extra">
-Choose a structure in the 3D model.
-</div>
-
-<div class="controls">
-<button onclick="resetView()">Reset View</button>
-<button id="rotateBtn" onclick="toggleRotation()">Auto Rotate</button>
-</div>
-
-<h3 style="font-size:14px;color:#55d6be">BODY SYSTEMS</h3>
-
-<div class="systems">
-
-<button class="system" data-system="skin">
-Skin <small>Outer body</small>
-</button>
-
-<button class="system" data-system="skeleton">
-Skeleton <small>Bones</small>
-</button>
-
-<button class="system active" data-system="muscles">
-Muscles <small>Muscular system</small>
-</button>
-
-<button class="system" data-system="organs">
-Organs <small>Internal organs</small>
-</button>
-
-<button class="system" data-system="vessels">
-Blood Vessels <small>Arteries and veins</small>
-</button>
-
-<button class="system" data-system="nerves">
-Nervous System <small>Nerves</small>
-</button>
-
-</div>
-
-<div class="controls">
-<button onclick="showAll()">Show All</button>
-<button onclick="hideAll()">Hide All</button>
-</div>
-
-<div id="status">Waiting for model...</div>
-
-</div>
-</div>
-
-<footer>
-HUMAN-X 3D • EDUCATIONAL ANATOMY PROJECT<br>
-Model: Open Anatomy 3D by MervinR07 • CC BY 4.0<br>
-Adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman.
-</footer>
+<footer>HUMAN-X 3D • EDUCATIONAL ANATOMY PROJECT<br>Model: Open Anatomy 3D by MervinR07 • CC BY 4.0<br>Adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman.</footer>
 
 <script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
- }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
-
 <script type="module">
-
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -190,20 +79,15 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const viewer=document.getElementById('viewer');
 const loading=document.getElementById('loading');
 const status=document.getElementById('status');
+const partName=document.getElementById('partName');
+const partInfo=document.getElementById('partInfo');
+const extra=document.getElementById('extra');
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b121b);
-
-const camera=new THREE.PerspectiveCamera(
- 40,viewer.clientWidth/viewer.clientHeight,0.01,100
-);
+const camera=new THREE.PerspectiveCamera(40,viewer.clientWidth/viewer.clientHeight,0.01,100);
 camera.position.set(0,1.1,3.5);
-
-const renderer=new THREE.WebGLRenderer({
- antialias:true,
- powerPreference:'high-performance'
-});
-
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
 renderer.setSize(viewer.clientWidth,viewer.clientHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -215,304 +99,224 @@ controls.dampingFactor=.07;
 controls.target.set(0,.9,0);
 controls.minDistance=.6;
 controls.maxDistance=8;
-
 scene.add(new THREE.HemisphereLight(0xffffff,0x344455,2));
-
 const light=new THREE.DirectionalLight(0xffffff,2.5);
-light.position.set(4,6,5);
-scene.add(light);
-
+light.position.set(4,6,5);scene.add(light);
 const fill=new THREE.DirectionalLight(0x8abfff,1);
-fill.position.set(-4,3,-5);
-scene.add(fill);
+fill.position.set(-4,3,-5);scene.add(fill);
 
-const modelGroup=new THREE.Group();
-scene.add(modelGroup);
-
+const modelGroup=new THREE.Group();scene.add(modelGroup);
 let model=null;
-let catalog={};
+let catalogIndex=new Map();
 let systems={};
-let selected=null;
-let originalMaterial=null;
 let originalCamera=null;
+const modelURL='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
+const catalogURL='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json';
 
-const modelURL=
-'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
-
-const catalogURL=
-'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json';
-
-function getEntries(data){
- if(Array.isArray(data))return data;
- if(Array.isArray(data.structures))return data.structures;
- return Object.values(data);
+function normalize(value){
+ return String(value??'').toLowerCase().replace(/\.glb$/,'')
+  .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
-
-async function loadAnatomy(){
-
- try{
-
-  status.textContent='Downloading anatomy catalog...';
-
-  const catResponse=await fetch(catalogURL);
-  if(!catResponse.ok)throw new Error('Catalog download failed');
-
-  const catData=await catResponse.json();
-
-  for(const item of getEntries(catData)){
-   if(item && item.key)catalog[item.key]=item;
+function addCatalogAlias(alias,item){
+ const key=normalize(alias);
+ if(key && !catalogIndex.has(key))catalogIndex.set(key,item);
+}
+function indexCatalog(data){
+ // Catalog formats can differ between package versions. Walk every nested
+ // object and index all useful name/key fields instead of assuming one shape.
+ const seen=new WeakSet();
+ function walk(value){
+  if(!value || typeof value!=='object' || seen.has(value))return;
+  seen.add(value);
+  if(Array.isArray(value)){value.forEach(walk);return;}
+  const fields=['key','label','name','id','mesh','object','slug','title'];
+  const hasIdentity=fields.some(k=>typeof value[k]==='string');
+  if(hasIdentity){
+   fields.forEach(k=>{if(typeof value[k]==='string')addCatalogAlias(value[k],value)});
+   if(typeof value.key==='string')addCatalogAlias(value.key.replace(/[_-]/g,' '),value);
   }
+  Object.values(value).forEach(walk);
+ }
+ walk(data);
+}
+function findCatalogEntry(object){
+ let node=object;
+ while(node && node!==model.parent){
+  const candidates=[node.name,node.userData?.name,node.userData?.id,node.userData?.key];
+  for(const candidate of candidates){
+   const found=catalogIndex.get(normalize(candidate));
+   if(found)return found;
+  }
+  node=node.parent;
+ }
+ // Last attempt: compare normalized names in either direction. This helps
+ // when a GLB node has a prefix/suffix that the catalog does not.
+ const names=[];
+ node=object;
+ while(node && node!==model.parent){if(node.name)names.push(normalize(node.name));node=node.parent;}
+ for(const name of names){
+  if(!name)continue;
+  for(const [alias,item] of catalogIndex){
+   if(alias.length>4 && (name.includes(alias)||alias.includes(name)))return item;
+  }
+ }
+ return null;
+}
+function displayValue(value,fallback='Not listed'){
+ if(value===undefined||value===null||value==='')return fallback;
+ if(Array.isArray(value))return value.join(', ');
+ if(typeof value==='object')return JSON.stringify(value);
+ return String(value);
+}
+function showSelection(object){
+ const info=findCatalogEntry(object);
+ const readableName=info?.label||info?.name||info?.key||object.name||'Selected Structure';
+ partName.textContent=readableName;
+ if(info){
+  partInfo.textContent='Catalog match found for this anatomical structure.';
+  const details=[];
+  if(info.system)details.push('System: '+displayValue(info.system));
+  if(info.category)details.push('Category: '+displayValue(info.category));
+  if(info.key)details.push('Structure ID: '+displayValue(info.key));
+  if(info.description)details.push('Description: '+displayValue(info.description));
+  if(info.definition)details.push('Details: '+displayValue(info.definition));
+  extra.textContent=details.length?details.join(' • '):'Catalog entry found. No additional description is provided for this structure.';
+ }else{
+  partInfo.textContent='This 3D part was selected, but its exact catalog description could not be matched.';
+  const system=object.userData?.system;
+  extra.textContent='3D object name: '+(object.name||'Unnamed mesh')+(system?' • System: '+system:'')+'. The model mesh is selectable; a verified description is not available in the catalog.';
+ }
+}
+async function loadAnatomy(){
+ try{
+  status.textContent='Downloading anatomy catalog...';
+  const catResponse=await fetch(catalogURL);
+  if(!catResponse.ok)throw new Error('Catalog download failed ('+catResponse.status+')');
+  const catData=await catResponse.json();
+  indexCatalog(catData);
 
   status.textContent='Loading 3D human model...';
-
   const loader=new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-
   const gltf=await loader.loadAsync(modelURL);
-
   model=gltf.scene;
   modelGroup.add(model);
 
   const box=new THREE.Box3().setFromObject(model);
   const center=box.getCenter(new THREE.Vector3());
   const size=box.getSize(new THREE.Vector3());
-
   model.position.x-=center.x;
   model.position.z-=center.z;
   model.position.y-=box.min.y;
-
-  const height=size.y || 1.8;
-
+  const height=size.y||1.8;
   controls.target.set(0,height*.52,0);
-
   camera.position.set(0,height*.65,height*2.6);
   controls.minDistance=height*.65;
   controls.maxDistance=height*6;
-
   originalCamera=camera.position.clone();
 
+  // Find system groups first, then tag meshes with their nearest system.
   model.traverse(object=>{
-
+   if(object.name && ['skin','skeleton','muscles','organs','vessels','nerves'].includes(object.name.toLowerCase())){
+    systems[object.name.toLowerCase()]=object;
+   }
+  });
+  model.traverse(object=>{
    if(!object.isMesh)return;
-
    object.frustumCulled=true;
-
    let parent=object;
    while(parent && parent!==model){
-    if(parent.name && systems[parent.name]){
-     break;
-    }
+    const name=(parent.name||'').toLowerCase();
+    if(systems[name]){object.userData.system=name;break;}
     parent=parent.parent;
    }
-
-   const systemName=parent?.name;
-
-   if(systemName && systems[systemName]){
-    object.userData.system=systemName;
-   }
-
   });
 
-  model.traverse(object=>{
-   if(object.name && [
-    'skin','skeleton','muscles',
-    'organs','vessels','nerves'
-   ].includes(object.name)){
-    systems[object.name]=object;
-   }
-  });
-
-  // Default: show muscles only
-  Object.entries(systems).forEach(([name,group])=>{
-   group.visible=(name==='muscles');
-  });
-
+  Object.entries(systems).forEach(([name,group])=>group.visible=(name==='muscles'));
   document.querySelectorAll('.system').forEach(button=>{
-   button.classList.toggle(
-    'active',button.dataset.system==='muscles'
-   );
+   button.classList.toggle('active',button.dataset.system==='muscles');
   });
-
   controls.update();
-
   loading.style.display='none';
-
-  status.textContent=
-  'Model loaded successfully • '+Object.keys(catalog).length+
-  ' anatomy structures';
-
-  document.getElementById('partName').textContent=
-  'Human Muscular System';
-
-  document.getElementById('partInfo').textContent=
-  'Select an individual structure in the 3D model to explore its anatomical name and classification.';
-
+  status.textContent='Model loaded • '+catalogIndex.size+' catalog name aliases indexed';
+  partName.textContent='Human Muscular System';
+  partInfo.textContent='Tap an individual visible structure in the 3D model. Its catalog information will appear here when a matching entry is available.';
+  extra.textContent='Tip: zoom in and tap directly on a muscle or organ.';
  }catch(error){
-
   console.error(error);
-
-  loading.innerHTML=
-  'Unable to load the anatomy model.<br><br>'+
-  'Check your internet connection and refresh the page.';
-
+  loading.innerHTML='Unable to load the anatomy model.<br><br>Check your internet connection and refresh the page.';
   status.textContent='Model loading failed: '+error.message;
-
  }
-
 }
 
-// System controls
-
+// Body system controls
 document.querySelectorAll('.system').forEach(button=>{
-
  button.addEventListener('click',()=>{
-
   const name=button.dataset.system;
   const group=systems[name];
-
-  if(!group)return;
-
+  if(!group){status.textContent='This system group was not found in the loaded model.';return;}
   group.visible=!group.visible;
   button.classList.toggle('active',group.visible);
-
  });
-
 });
-
 window.showAll=()=>{
-
- Object.entries(systems).forEach(([name,group])=>{
-  group.visible=true;
- });
-
- document.querySelectorAll('.system').forEach(button=>{
-  button.classList.add('active');
- });
-
+ Object.values(systems).forEach(group=>group.visible=true);
+ document.querySelectorAll('.system').forEach(button=>button.classList.add('active'));
 };
-
 window.hideAll=()=>{
-
- Object.values(systems).forEach(group=>{
-  group.visible=false;
- });
-
- document.querySelectorAll('.system').forEach(button=>{
-  button.classList.remove('active');
- });
-
+ Object.values(systems).forEach(group=>group.visible=false);
+ document.querySelectorAll('.system').forEach(button=>button.classList.remove('active'));
 };
 
-// Selection
-
+// Tap selection: ignore pointer movement so rotating the model does not select
+// a structure accidentally.
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
-
-function selectStructure(event){
-
+let pointerStart=null;
+renderer.domElement.addEventListener('pointerdown',event=>{
+ pointerStart={x:event.clientX,y:event.clientY};
+});
+renderer.domElement.addEventListener('pointerup',event=>{
+ if(!pointerStart||!model)return;
+ const moved=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);
+ pointerStart=null;
+ if(moved>9)return;
  const rect=renderer.domElement.getBoundingClientRect();
-
  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
-
  raycaster.setFromCamera(pointer,camera);
-
  const hits=raycaster.intersectObject(model,true);
-
- if(!hits.length)return;
-
- const object=hits[0].object;
-
- let key=object.name;
-
- if(!catalog[key]){
-  let parent=object.parent;
-  while(parent && !catalog[parent.name]){
-   parent=parent.parent;
-  }
-  if(parent)key=parent.name;
- }
-
- const info=catalog[key];
-
- if(!info){
-
-  document.getElementById('partName').textContent=
-  object.name || 'Selected Structure';
-
-  document.getElementById('partInfo').textContent=
-  'This model component is selectable, but its catalog entry was not found.';
-
-  return;
- }
-
- document.getElementById('partName').textContent=info.label;
- document.getElementById('partInfo').textContent=
- 'Selected anatomical structure: '+info.label+'.';
-
- document.getElementById('extra').textContent=
- 'System: '+info.system+
- ' | Category: '+(info.category || 'Anatomical structure')+
- ' | Structure ID: '+info.key;
-
-}
-
-renderer.domElement.addEventListener('click',selectStructure);
+ const hit=hits.find(item=>item.object.isMesh && item.object.visible);
+ if(hit)showSelection(hit.object);
+});
 
 // Camera controls
-
 window.resetView=()=>{
-
  if(!model)return;
-
  camera.position.copy(originalCamera);
  controls.target.set(0,controls.target.y,0);
  controls.autoRotate=false;
  controls.update();
-
  document.getElementById('rotateBtn').classList.remove('active');
-
 };
-
 window.toggleRotation=()=>{
-
  controls.autoRotate=!controls.autoRotate;
-
- document.getElementById('rotateBtn').classList.toggle(
-  'active',controls.autoRotate
- );
-
+ document.getElementById('rotateBtn').classList.toggle('active',controls.autoRotate);
 };
-
-// Render
-
 function animate(){
-
  requestAnimationFrame(animate);
-
  controls.update();
  renderer.render(scene,camera);
-
 }
-
 animate();
-
-// Resize
-
 window.addEventListener('resize',()=>{
-
- const width=viewer.clientWidth;
- const height=viewer.clientHeight;
-
+ const width=viewer.clientWidth,height=viewer.clientHeight;
+ if(!width||!height)return;
  camera.aspect=width/height;
  camera.updateProjectionMatrix();
-
  renderer.setSize(width,height);
-
 });
-
 loadAnatomy();
-
 </script>
 </body>
 </html>
